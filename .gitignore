@@ -1,0 +1,17 @@
+raw-*.log
+*.log
+test/*.png
+game-v*
+patch*
+build-art.ps1
+upgrade*
+render*
+*.html
+!game/*.html
+!test/*.html
+!/index.html
+/gabo-*.png
+SESSION.md
+test/snap/
+test/test.html
+test/mapa.json

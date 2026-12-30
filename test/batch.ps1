@@ -1,0 +1,1 @@
+foreach($n in $args){powershell -NoProfile -ExecutionPolicy Bypass -File test\run.ps1 -Names $n -Size '1600,900' -Wait 280 | Select-String 'timed|ERROR|Uncaught|TEST' | Select-String -NotMatch 'LOADMARK|prof|tile stage' | ForEach-Object { $_.Line.Substring(0,[Math]::Min(900,$_.Line.Length)) }}
