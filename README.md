@@ -45,6 +45,5 @@ Ginagawa pa ang laro. Hindi pa ito nasusubukan sa maraming uri ng phone. Kung ma
 
 ## Pinanggalingan
 
-- Gawa ni [JimDev20](https://github.com/JimDev20), sa tulong ng AI ang code, graphics at tunog.
 - Halaw ang kuwento sa *Ibong Adarna*, isang lumang korido ng Pilipinas.
 - Gumagamit ng [three.js](https://threejs.org) (MIT License) at ng mga font na Lilita One at Baloo 2.
