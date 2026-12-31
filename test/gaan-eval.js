@@ -1,0 +1,7 @@
+(async()=>{GAME.auto=false;const o=[`GFX ${GFX} LITE ${LITE} lite ${lite} scale ${scale} shadow ${sun.castShadow}`];st.stage=99;st.lv=20;mode='play';const px=new Uint8Array(4),gl=ren.getContext();
+for(const[n,x,z,y]of[['plasa',CX,VZ,0],['daan',0,60,0],['palasyo',0,-50,Math.PI]]){if(cw)swapWorld(null,{x:CX,z:100});placeAll(x,z,y);yaw=y;for(let i=0;i<40;i++)step(.05);ren.render(sc,cam);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);const a=performance.now();for(let i=0;i<20;i++){ren.render(sc,cam);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px)}const d=(performance.now()-a)/20,b=performance.now();for(let i=0;i<30;i++)step(.033);o.push(`${n}: draw ${d.toFixed(1)} ms, think ${((performance.now()-b)/30).toFixed(1)} ms, calls ${ren.info.render.calls}, triangles ${ren.info.render.triangles}`)}
+o.push('memory: shapes '+ren.info.memory.geometries+' pictures '+ren.info.memory.textures+' heap '+Math.round((performance.memory||{}).usedJSHeapSize/1048576)+' MB');mode='bag';tab='libro';drawBag&&drawBag();o.push([...document.querySelectorAll('#bag *')].filter(e=>!e.children.length&&/Graphics|gumagaan|mababa|Awto|Magaan/.test(e.textContent)).map(e=>e.textContent).join(' / '));closeBag();ren.render(sc,cam);return o.join('\n')})()
+//SHOT
+(()=>{placeAll(CX,VZ,0);yaw=0;for(let i=0;i<40;i++)step(.05);ren.render(sc,cam);return 'plasa'})()
+//SHOT
+(()=>{placeAll(0,60,0);yaw=0;for(let i=0;i<40;i++)step(.05);ren.render(sc,cam);return 'daan'})()

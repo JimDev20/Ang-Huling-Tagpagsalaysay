@@ -8,5 +8,5 @@ let last=0,slowT=0,fr=0;const GAME=window.GAME={auto:true,get dA(){return dA},dG
 function loop(n){requestAnimationFrame(loop);const raw=(n-last)/1000;last=n;if(!GAME.auto||document.hidden)return;
  // a slow phone gets two short steps instead of one cut short, so the game does not run in slow motion
  const dt=cl(raw,.001,.1),cut=dt>.05?2:1;for(let i=0;i<cut;i++)try{step(dt/cut)}catch(e){console.error(e)}ren.render(sc,cam);
- if(raw<.5){slowT+=raw;fr++;if(slowT>3){const fps=fr/slowT;slowT=fr=0;const lo=dprN()>1?Math.min(dprN(),2)*.65:.85;if(fps<25&&!hdOn&&quality<4){quality++;if(quality==1)sun.castShadow=false;else if(scale>lo){scale=Math.max(lo,scale*.85);size()}}}}}
+ if(raw<.5){slowT+=raw;fr++;if(slowT>3){const fps=fr/slowT;slowT=fr=0;const lo=dprN()>1?Math.min(dprN(),2)*.65:.85;if(fps<22&&!hdOn&&quality>=3)tooSlow();if(fps<25&&!hdOn&&quality<4){quality++;if(quality==1)sun.castShadow=false;else if(scale>lo){scale=Math.max(lo,scale*.85);size()}}}}}
 requestAnimationFrame(loop);

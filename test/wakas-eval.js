@@ -1,4 +1,4 @@
-(async()=>{GAME.auto=false;const Z=ms=>new Promise(r=>setTimeout(r,ms));window.WF=async(n,t)=>{while(wakas&&(wakas.i<n||wakas.i==n&&wakas.t<t)){step(.033)}if(wakas)for(const k of['p','.dk'])0;ren.render(sc,cam);await Z(200);return wakas?'scene '+wakas.i+' '+wakas.t.toFixed(1)+' '+wakas.o.querySelector('p').textContent+' light '+hourOf().toFixed(1)+' mode '+mode:'over mode '+mode};
+(async()=>{GAME.auto=false;const Z=ms=>new Promise(r=>setTimeout(r,ms));window.WF=async(n,t)=>{while(wakas&&(wakas.i<n||wakas.i==n&&wakas.t<t)){step(.033);if(!(WF.n=(WF.n||0)+1&15))ren.render(sc,cam)}if(wakas)for(const k of['p','.dk'])0;ren.render(sc,cam);await Z(200);return wakas?'scene '+wakas.i+' '+wakas.t.toFixed(1)+' '+wakas.o.querySelector('p').textContent+' light '+hourOf().toFixed(1)+' mode '+mode:'over mode '+mode};
 if(mode=='bag')closeBag();mode='play';start({stage:13,day:[0,1,2,3,4,5,6],fish:0,mx:300,time:900});st.sub=1;st.lv=16;step(.03);window.oras0=hourOf();end();return await WF(0,4.5)})()
 //SHOT
 WF(1,4)

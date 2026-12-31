@@ -2,7 +2,7 @@
 let seed=11;const R=()=>(seed=(seed*16807)%2147483647)/2147483647,rr=(a,b)=>a+R()*(b-a),V=(x,y,z)=>new THREE.Vector3(x,y,z),PI=Math.PI;
 const col=c=>new THREE.Color(c).convertSRGBToLinear();
 // ---- textures ----
-function tex(s,fn,rx=1,ry=1){const c=document.createElement('canvas');c.width=c.height=s;fn(c.getContext('2d'),s);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);t.anisotropy=8;t.encoding=THREE.sRGBEncoding;return t}
+function tex(s,fn,rx=1,ry=1){const c=document.createElement('canvas');c.width=c.height=s;fn(c.getContext('2d'),s);const t=new THREE.CanvasTexture(halve(c,s));t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);t.anisotropy=LITE?2:8;t.encoding=THREE.sRGBEncoding;return t}
 const pick=a=>a[R()*a.length|0],spots=(g,s,n,cs,a,b,al)=>{for(let i=0;i<n;i++){g.globalAlpha=al*rr(.4,1);g.fillStyle=pick(cs);g.beginPath();g.ellipse(R()*s,R()*s,rr(a,b),rr(a,b)*.6,R()*3,0,7);g.fill()}g.globalAlpha=1};
 const T={
 grass:tex(512,(g,s)=>{g.fillStyle='#3f6e2b';g.fillRect(0,0,s,s);spots(g,s,500,['#2c5520','#578a35','#6d9a3f','#264a1d'],8,40,.35);for(let i=0;i<9000;i++){g.globalAlpha=.5;g.strokeStyle=pick(['#7dad4a','#2d5a20','#4d8233','#93b55a']);const x=R()*s,y=R()*s;g.beginPath();g.moveTo(x,y);g.lineTo(x+rr(-3,3),y-rr(4,11));g.stroke()}},16,16),
@@ -20,12 +20,12 @@ roof:tex(512,(g,s)=>{g.fillStyle='#5d4427';g.fillRect(0,0,s,s);for(let r=0;r<9;r
 capiz:tex(256,(g,s)=>{g.fillStyle='#4c301b';g.fillRect(0,0,s,s);for(let y=0;y<5;y++)for(let x=0;x<5;x++){g.fillStyle=pick(['#f4ecd2','#e8dcb8','#fdf7e4','#dfe3d0']);g.fillRect(x*51+5,y*51+5,42,42)}}),
 glow:tex(128,(g,k)=>{const r=g.createRadialGradient(64,64,0,64,64,64);r.addColorStop(0,'#fffbe0');r.addColorStop(.2,'#ffe08acc');r.addColorStop(1,'#ffd06000');g.fillStyle=r;g.fillRect(0,0,k,k)}),
 water:tex(512,(g,s)=>{g.fillStyle='#3d7f86';g.fillRect(0,0,s,s);for(let i=0;i<500;i++){g.globalAlpha=rr(.1,.4);g.strokeStyle=pick(['#8fc7c0','#275f6c','#cfeae0','#2f6f78']);g.lineWidth=rr(1,4);const x=R()*s,y=R()*s;g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+25,y+rr(-6,6),x+rr(40,90),y);g.stroke()}},7,7)};
-const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:col(c),roughness:.85,map:T.cloth},o)),P=(c,o={})=>M(c,Object.assign({map:null,roughness:.6},o));
+const M=(c,o={})=>LITE?liteMat(Object.assign({color:col(c),map:T.cloth},o)):new THREE.MeshStandardMaterial(Object.assign({color:col(c),roughness:.85,map:T.cloth},o)),P=(c,o={})=>M(c,Object.assign({map:null,roughness:.6},o));
 const add=(p,g,m,x=0,y=0,z=0,rx=0,ry=0,rz=0,sx=1,sy=1,sz=1)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.rotation.set(rx,ry,rz);o.scale.set(sx,sy,sz);o.castShadow=o.receiveShadow=true;p.add(o);return o};
-const cyl=(a,b,h,s=18)=>new THREE.CylinderGeometry(a,b,h,s),sph=(r,t=PI)=>new THREE.SphereGeometry(r,24,18,0,PI*2,0,t),box=(a,b,c)=>new THREE.BoxGeometry(a,b,c);
+const cyl=(a,b,h,s=18)=>new THREE.CylinderGeometry(a,b,h,seg(s)),sph=(r,t=PI)=>new THREE.SphereGeometry(r,LITE?13:24,LITE?9:18,0,PI*2,0,t),box=(a,b,c)=>new THREE.BoxGeometry(a,b,c);
 const lathe=(q,a=0,b=PI*2)=>new THREE.LatheGeometry(q.map(k=>new THREE.Vector2(...k)),30,a,b);
 // smooth tube whose thickness follows a list of radii; caps the ends
-function tub(p,pts,rad,m,o={}){const c=new THREE.CatmullRomCurve3(pts.map(q=>q.isVector3?q:V(...q)),false,'centripetal'),n=o.n||22,k=o.k||12,g=new THREE.TubeGeometry(c,n,1,k),a=g.attributes.position;
+function tub(p,pts,rad,m,o={}){const c=new THREE.CatmullRomCurve3(pts.map(q=>q.isVector3?q:V(...q)),false,'centripetal'),n=seg(o.n||22),k=seg(o.k||12),g=new THREE.TubeGeometry(c,n,1,k),a=g.attributes.position;
  for(let i=0;i<=n;i++){const q=c.getPointAt(i/n),f=c.getUtoTmapping(i/n)*(rad.length-1),j=Math.min(rad.length-2,f|0),u=f-j,s=u*u*(3-2*u),r=rad[j]+(rad[j+1]-rad[j])*s;
   for(let e=0;e<=k;e++){const w=i*(k+1)+e,b=r*(o.rough?1+.13*Math.sin(e*2.5+i*.6):1);a.setXYZ(w,q.x+(a.getX(w)-q.x)*b*(o.sx||1),q.y+(a.getY(w)-q.y)*b,q.z+(a.getZ(w)-q.z)*b)}}
  g.computeVertexNormals();const N=g.attributes.normal;for(let i=0;i<=n;i++){const u=i*(k+1),v=u+k,x=N.getX(u)+N.getX(v),y=N.getY(u)+N.getY(v),z=N.getZ(u)+N.getZ(v),l=Math.hypot(x,y,z)||1;for(const w of[u,v])N.setXYZ(w,x/l,y/l,z/l)}

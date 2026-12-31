@@ -1,3 +1,4 @@
+gaan.js
 art.js
 places.js
 game.js
@@ -28,4 +29,5 @@ mobile.js
 kislap.js
 tudla.js
 wakas.js
+gaan2.js
 boot.js
