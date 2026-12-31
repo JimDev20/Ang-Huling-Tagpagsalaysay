@@ -126,7 +126,7 @@ function num(x,y,z,s,c='#fff6e3'){const n=nums[ni++%10];n.e.textContent=s;n.e.st
 let ac,mg,mute=false,amb=0;
 function audio(){if(ac)return;try{ac=new(window.AudioContext||window.webkitAudioContext)();mg=ac.createGain();mg.gain.value=mute?0:.5;mg.connect(ac.destination)}catch(e){ac=null}}
 function note(f,t=0,d=.4,ty='sine',v=.2,to){if(!ac)return;const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+t;o.type=ty;o.frequency.setValueAtTime(f,n);if(to)o.frequency.exponentialRampToValueAtTime(to,n+d);g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(v,n+.015);g.gain.exponentialRampToValueAtTime(.0008,n+d);o.connect(g);g.connect(mg);o.start(n);o.stop(n+d+.05)}
-const PT=[261.6,293.7,329.6,392,440,523.3,587.3,659.3,784,880],gong=(f,t,v=.1)=>{note(f,t,1.3,'sine',v);note(f*2.76,t,.5,'sine',v*.35)};
+const PT=[261.6,293.7,329.6,392,440,523.3,587.3,659.3,784,880],gong=(f,t,v=.1)=>struck(t,f,CHIME,1.5,v,{wet:.45});
 const sfx={hit(){note(170,0,.14,'square',.16,60);note(900,0,.05,'triangle',.1,200)},sw(){note(420,0,.13,'triangle',.07,150)},hurt(){note(130,0,.25,'sawtooth',.14,60)},pick(){[4,6,8].forEach((i,k)=>gong(PT[i],k*.08,.13))},cast(){[3,5,7,9].forEach((i,k)=>note(PT[i],k*.05,.7,'triangle',.12))},ok(){[5,7,9].forEach((i,k)=>gong(PT[i],k*.1,.16))},bad(){note(200,0,.5,'sawtooth',.1,90)},roar(){note(75,0,1.2,'sawtooth',.22,38);note(111,0,1,'square',.08,45)},splash(){note(700,0,.2,'triangle',.08,250)}};
 
 // ---- story ----
