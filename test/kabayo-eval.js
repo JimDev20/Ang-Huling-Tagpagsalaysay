@@ -1,0 +1,5 @@
+(()=>{const o=[];rp.joined=1;for(const e of foes)e.on=0;const go=n=>{for(let i=0;i<n;i++){mode='play';st.hp=st.mx;step(.05)}};const D=()=>hyp(juan.x-HER.x,juan.z-HER.z).toFixed(0),G=()=>hyp(juan.x-gabo.x,juan.z-gabo.z).toFixed(0);
+for(const s of[4,8,9]){mode='play';mounted=false;arena=null;st.stage=s;st.sub=0;staging();if(s!=8){juan.wait=0;juan.x=h1.x+2;juan.z=h1.z+2}gabo.x=h1.x+1;gabo.z=h1.z;go(3);mount(true);yaw=0;keys.w=1;go(50);keys.w=0;const r='stage '+s+' riding '+mounted+': Juan to Gabo '+G()+', to hermit '+D();mount(false);go(6);o.push(r+', after getting off to Gabo '+G()+', to hermit '+D())}
+st.stage=8;staging();go(3);return o.join(' | ')})()
+//SHOT
+(async()=>{enterRoom('bahay','home');await new Promise(r=>setTimeout(r,2500));for(let i=0;i<4;i++)step(.03);const a='inside '+!!(cw&&cw.room)+' Juan to Gabo '+hyp(juan.x-gabo.x,juan.z-gabo.z).toFixed(0);leaveRoom();await new Promise(r=>setTimeout(r,2500));for(let i=0;i<4;i++)step(.03);return a+' | outside '+!cw+' Juan to hermit '+hyp(juan.x-HER.x,juan.z-HER.z).toFixed(0)})()

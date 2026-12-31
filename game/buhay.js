@@ -61,3 +61,5 @@ MIC.misyon='<svg viewBox="0 0 64 64" aria-hidden="true">'+AIC.quest+'</svg>';
 MIC.portal='<svg viewBox="0 0 64 64" aria-hidden="true">'+AIC.portal+'</svg>';
 // no Nuno at the mound, no message picture
 for(let i=actsB.length;i--;)if(typeof actsB[i].label=='string'&&/Tabi-tabi/.test(actsB[i].label))actsB.splice(i,1);
+// while the hermit heals Don Juan he stays there, wherever Gabo goes
+{const s0=step;step=function(dt){if(st.stage==8&&juan.wait&&mode=='play'){if(cw){juan.x=juan.z=600}else if(hyp(juan.x-HER.x,juan.z-HER.z)>5){juan.x=HER.x-1.9;juan.z=HER.z+1.3;juan.y=hgt(juan.x,juan.z);juan.ry=.6;juan.ox=juan.oz=null}}s0(dt)}}
