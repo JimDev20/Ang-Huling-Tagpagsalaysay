@@ -25,7 +25,7 @@ function hgtB(x,z){const d=Math.abs(x-px(z)),l=hyp(x-LK.x,z-LK.z),town=TOWNS.red
  let h=(sin(x*.3)*cos(z*.22)*.4*cl((d-2)/4,0,1)+(sin(x*.045+1)*cos(z*.05)*2.6+sin(x*.021)*1.6)*S(14,40,d)*S(0,26,z))*flat+7*S(8,-8,z)+5*S(-20,-36,z)+10*S(-58,-82,z)+rise(x,z)*17*(1-seaK(z));
  return(h*S(9,13,l)-5*(1-S(4,9.6,l)))*(1-seaK(z))-3.4*S(162,186,z)}
 const hgt=(x,z)=>cw?cw.hgt(x,z):hgtB(x,z);
-const badB=(x,z)=>rise(x,z)>.1||(!wade&&hyp(x-LK.x,z-LK.z)<8.7&&!onDock(x,z))||(z>108.4&&z<124&&Math.abs(x-CX)<16.5),bad=(x,z)=>cw?cw.bad(x,z):badB(x,z);
+const badB=(x,z)=>rise(x,z)>.1||(!wade&&hyp(x-LK.x,z-LK.z)<8.7&&!onDock(x,z))||(z>108.4&&z<124&&Math.abs(x-CX)<16.5&&!(window.palUp&&palUp(x,z))),bad=(x,z)=>cw?cw.bad(x,z):badB(x,z);
 const onDock=(x,z)=>!cw&&x>LK.x-10&&x<LK.x-5&&Math.abs(z-LK.z)<.85,floor=(x,z)=>onDock(x,z)?Math.max(.12,hgt(x,z)):hgt(x,z);
 let cols=[];const col1=(x,z,r)=>cols.push({x,z,r});
 const HER={x:px(-14)+3.6,z:-15.5},BOS={x:px(-47),z:-48},JT={x:SX-2.4,z:-92.5},BIRD={x:SX,z:-96};

@@ -39,7 +39,7 @@ function face(o){return tex(512,(g,s)=>{g.fillStyle=o.skin;g.fillRect(0,0,s,s);
  for(const d of[-1,1]){sh(256+d*92,318,64,'#c4533a','40');sh(256+d*70,232,62,'#4a2412','50');sh(256+d*160,330,90,'#4a2412','55')}
  sh(256,300,34,'#ffd9b0','40');sh(256,420,70,'#4a2412','30');g.lineCap='round';
  const m=o.mood;
- for(const d of[-1,1]){g.save();g.translate(256+d*70,250);g.scale(d,1);const op=m=='laban'?.78:m=='ngiti'?.86:1;
+ for(const d of o.mata1?[1]:[-1,1]){g.save();g.translate(256+(o.mata1?0:d*70),o.mata1?240:250);g.scale(d*(o.mata1?1.9:1),o.mata1?1.9:1);const op=m=='laban'?.78:m=='ngiti'?.86:1;
   g.beginPath();g.moveTo(-36,6);g.quadraticCurveTo(-6,-34*op,36,-6);g.quadraticCurveTo(8,26*op,-36,6);g.closePath();g.fillStyle='#fbf6ea';g.fill();g.save();g.clip();
   const lx=(o.look||0)*d;g.fillStyle=o.iris||'#4a2812';g.beginPath();g.arc(lx,-1,20,0,7);g.fill();g.fillStyle='#7a4a24';g.beginPath();g.arc(lx,6,12,0,7);g.fill();g.fillStyle='#0d0705';g.beginPath();g.arc(lx,-1,10,0,7);g.fill();g.fillStyle='#0003';g.fillRect(-50,-34,100,20);g.restore();
   g.fillStyle='#fff';g.beginPath();g.arc(lx-6*d,-8,5.5,0,7);g.fill();
