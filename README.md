@@ -6,6 +6,10 @@ Libreng 3D action RPG para sa browser at Android phone. Ikaw si Gabo, isang bata
 
 **[I-download ang Android app (APK)](https://github.com/JimDev20/Ang-Huling-Tagpagsalaysay/releases/download/apk/Gabo.apk)**. Hindi kailangan ng internet kapag na-install na.
 
+[![Sulyap sa laro: Berbanya, ang Ibong Adarna, at mga laban](docs/video.gif)](https://jimdev20.github.io/Ang-Huling-Tagpagsalaysay/docs/video.mp4)
+
+**[Panoorin ang buong video](https://jimdev20.github.io/Ang-Huling-Tagpagsalaysay/docs/video.mp4)** (isang minuto, may tunog)
+
 ![Si Gabo sa bubong ng isang bahay sa Gitnang Bayan](docs/laro.png)
 
 ## Mga aklat
