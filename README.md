@@ -12,7 +12,7 @@ Libreng 3D action RPG para sa browser at Android phone. Ikaw si Gabo, isang bata
 
 1. **Ibong Adarna.** Hanapin ang ibon, iligtas si Don Juan, at harapin si Haring Salermo.
 2. **Florante at Laura.** Bubukas pagkatapos ng unang aklat. Iligtas si Florante sa mga leon, pumasok sa mga alaala niya, at harapin si Konde Adolfo kasama sina Aladin at Menandro.
-3. **Biag ni Lam-ang.** Susunod.
+3. **Biag ni Lam-ang.** Bukas na ang Kabanata 1, sa sariling tarangkahan pagkatapos ng ikalawang aklat. Hanapin ang tatlong ninakaw na salita para makapagsalita ang batang pipili ng sarili niyang pangalan. Ginagawa pa ang mga susunod na kabanata.
 
 ## Ano ang nasa laro
 
@@ -85,6 +85,6 @@ Ginagawa pa ang laro. Hindi pa ito nasusubukan sa maraming uri ng phone. Kung ma
 
 ## Pinanggalingan
 
-- Halaw ang kuwento sa *Ibong Adarna*, isang lumang korido ng Pilipinas, at sa *Florante at Laura* ni Francisco Balagtas.
+- Halaw ang kuwento sa *Ibong Adarna*, isang lumang korido ng Pilipinas, sa *Florante at Laura* ni Francisco Balagtas, at sa *Biag ni Lam-ang*, epiko ng mga Ilokano.
 - Gumagamit ng [three.js](https://threejs.org) (MIT License) at ng mga font na Lilita One at Baloo 2 (SIL Open Font License).
 - Ang mga larawan ng effects ay mula sa [Particle Pack ni Kenney](https://github.com/Calinou/kenney-particle-pack) (CC0).

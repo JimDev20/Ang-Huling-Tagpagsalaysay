@@ -1,6 +1,6 @@
 # Plano: Ikatlong Aklat, *Biag ni Lam-ang*
 
-Epiko ng mga Ilokano. Sinulat ang planong ito noong 2026-12-31. Hindi pa ito nasisimulan.
+Epiko ng mga Ilokano. Sinulat ang planong ito noong 2026-12-31. Tapos na ang Kabanata 1 (2027-01-01, `game/lamang.js`). Susunod ang Kabanata 2.
 
 ## Ano ang totoo sa kuwento
 | Bahagi ng epiko (linya) | Sa laro |
