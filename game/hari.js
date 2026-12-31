@@ -1,7 +1,7 @@
 // ---- after the Adarna is caught: the king and queen on their thrones, the bird on a golden perch between them ----
 let SITK=null;const PERCH={x:.85,z:-41.9,y:2.4};
 {const f0=PLAN.berbanya.folk;PLAN.berbanya.folk=o=>{f0(o);const keep=into;into=o.g;
- SITK=mk({skin:'#b98d6c',hair:'#d8d4c8',hair2:'#b4afa0',shirt:'#e8dcc0',vest:'#7a1f2c',pants:'#5a2030',boot:'#5b3a23',sash:'#d6ab4c',trim:'#e0b850',mood:'ngiti'},q=>{cape(q,0);add(q.h,cyl(.135,.12,.07,24),q.gold,0,.16,-.01);for(let i=0;i<8;i++)add(q.h,new THREE.ConeGeometry(.022,.08,5),q.gold,cos(i*.785)*.125,.23,sin(i*.785)*.125-.01)});
+ SITK=mk({bigote:3,balbas:1,buhok:'hati',skin:'#b98d6c',hair:'#d8d4c8',hair2:'#b4afa0',shirt:'#e8dcc0',vest:'#7a1f2c',pants:'#5a2030',boot:'#5b3a23',sash:'#d6ab4c',trim:'#e0b850',mood:'ngiti'},q=>{cape(q,0);add(q.h,cyl(.135,.12,.07,24),q.gold,0,.16,-.01);for(let i=0;i<8;i++)add(q.h,new THREE.ConeGeometry(.022,.08,5),q.gold,cos(i*.785)*.125,.23,sin(i*.785)*.125-.01)});
  Object.assign(SITK,{x:-1.5,z:-41.5,y:.3,ry:0});
  const g=new THREE.Group(),G=K('P','#e0b44c'),P=PERCH;into=g;add(g,cyl(.42,.55,.18,20),G,P.x,.39,P.z);add(g,cyl(.05,.08,1.75,12),G,P.x,1.3,P.z);add(g,sph(.12),G,P.x,1.15,P.z);add(g,sph(.1),G,P.x,2.12,P.z);
  const bar=add(g,cyl(.045,.045,1.15,12),G,P.x,2.22,P.z,0,0,PI/2);for(const s of[-1,1]){add(g,sph(.09),G,P.x+s*.6,2.22,P.z);for(let i=0;i<5;i++)add(g,sph(.05),K('cloth',i%2?'#c8432c':'#fff6e3'),P.x+s*.6+cos(i*1.257)*.09,2.22+sin(i*1.257)*.09,P.z+.07)}

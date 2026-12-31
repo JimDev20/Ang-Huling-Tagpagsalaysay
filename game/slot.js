@@ -11,7 +11,7 @@ $('slx').onclick=closeSlots;$('slp').addEventListener('click',e=>{const b=e.targ
  const d=a=='go'?slotRead(i):null;if(a=='go'&&!d)return drawSlots();show('slp',false);slBack=null;SLOT=i;start(d||undefined);if(!d)save()});
 {const s0=start;start=function(s){if(s&&s.slot!=null)SLOT=s.slot;return s0(s)}}
 saved=latest();$('new').onclick=()=>{audio();if(latest())openSlots();else{SLOT=0;start();save()}};$('new').textContent=saved?'Mga laro':'Magsimula';$('again').onclick=openSlots;if(saved)show('cont',true);
-ACT.slots=()=>openSlots();{const d0=drawBag;drawBag=function(){d0();if(tab=='libro')$('bagl').insertAdjacentHTML('beforeend',`<div class="it"><div><b>Laro ${SLOT+1}</b><small>May tatlong laro na puwedeng i-save.</small></div><button class="a" data-a="slots" data-i="">Mga laro</button></div>`)}}
+ACT.slots=()=>openSlots();{const d0=drawBag;drawBag=function(){d0();if(0)$('bagl').insertAdjacentHTML('beforeend',`<div class="it"><div><b>Laro ${SLOT+1}</b><small>May tatlong laro na puwedeng i-save.</small></div><button class="a" data-a="slots" data-i="">Mga laro</button></div>`)}}
 setInterval(()=>{if(mode=='play'&&!trial)save()},20000);document.addEventListener('visibilitychange',()=>{if(document.hidden&&(mode=='play'||mode=='bag'))save()});
 
 // ---- the Bag has a limit: so many places, and at most 50 of one thing ----

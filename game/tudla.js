@@ -1,10 +1,10 @@
 // ---- tap a creature: its name and level show, and every attack and power goes to it ----
 const TAPV=new THREE.Vector3();
-function pickFoe(px,py){let best=null,bd=1e9;for(const e of foes){if(e.hp<=0||!e.g||!e.g.visible||e.min>st.stage||hyp(e.x-gabo.x,e.z-gabo.z)>42)continue;const h=e.hh||(e.boss?4:1.6);TAPV.set(e.x,e.g.position.y+h*.5,e.z).project(cam);if(TAPV.z>1)continue;const x=(TAPV.x*.5+.5)*innerWidth,y=(-TAPV.y*.5+.5)*innerHeight;TAPV.set(e.x,e.g.position.y+h,e.z).project(cam);const r=Math.max(34,Math.abs((-TAPV.y*.5+.5)*innerHeight-y)*1.25),d=hyp(px-x,py-y);if(d<r&&d/r<bd){bd=d/r;best=e}}return best}
+function pickFoe(px,py){let best=null,bd=1e9;for(const e of foes){if(e.hp<=0||!e.g||!e.g.visible||e.min>st.stage||hyp(e.x-gabo.x,e.z-gabo.z)>(e.boss?70:AIMR))continue;const h=e.hh||(e.boss?4:1.6);TAPV.set(e.x,e.g.position.y+h*.5,e.z).project(cam);if(TAPV.z>1)continue;const x=(TAPV.x*.5+.5)*innerWidth,y=(-TAPV.y*.5+.5)*innerHeight;TAPV.set(e.x,e.g.position.y+h,e.z).project(cam);const r=Math.max(44,Math.abs((-TAPV.y*.5+.5)*innerHeight-y)*1.25),d=hyp(px-x,py-y);if(d<r&&d/r<bd){bd=d/r;best=e}}return best}
 {let q=null;cv.addEventListener('pointerdown',e=>{q={id:e.pointerId,x:e.clientX,y:e.clientY,t:performance.now()}});
  cv.addEventListener('pointerup',e=>{if(!q||q.id!=e.pointerId)return;const o=q;q=null;if(mode!='play'||trial||hyp(e.clientX-o.x,e.clientY-o.y)>12||performance.now()-o.t>450)return;const f=pickFoe(e.clientX,e.clientY);if(!f)return;if(f===lock&&e.pointerType!='mouse'){lock=null;return}lock=f;sfx.pick()})}
-// powers land around the chosen creature when it is near enough, else around Gabo as before
-const AIMR=20,aimed=()=>lock&&lock.hp>0&&foes.includes(lock)&&hyp(lock.x-gabo.x,lock.z-gabo.z)<AIMR?lock:null;
+// whatever Gabo can tap, his powers can reach: they land around the chosen creature, else around Gabo as before
+const AIMR=50,aimed=()=>lock&&lock.hp>0&&foes.includes(lock)&&hyp(lock.x-gabo.x,lock.z-gabo.z)<AIMR?lock:null;
 function atFoe(f){const t=aimed();if(!t){f({x:gabo.x,y:gabo.y,z:gabo.z});return}face2(gabo,t);const x=gabo.x,y=gabo.y,z=gabo.z;gabo.x=t.x;gabo.z=t.z;gabo.y=floor(t.x,t.z);const c={x:t.x,y:gabo.y,z:t.z,t};try{f(c)}finally{gabo.x=x;gabo.y=y;gabo.z=z}}
 
 // ---- effects: soft drawn pictures on a small pool of planes ----
@@ -85,3 +85,6 @@ if(matchMedia('(pointer:coarse)').matches&&!/appassets\.androidplatform/.test(lo
 
 // ---- a creature is thrown off balance once, then fights back even while it is being hit ----
 {const h0=hurt;hurt=function(e,d,s){const os=e.s,ot=e.t,b=e.hp;h0(e,d,s);if(e.hp<=0||e.hp>=b||e.boss)return;if(s<1){const firm=T0<(e.poise||0)||over(e)||e.elite,k=firm?0:.2;e.kx*=k;e.kz*=k;if(firm){e.s=os;e.t=ot}else e.poise=T0+3}else if(e.lvl>st.lv+2)e.t=Math.min(e.t,.6)}}
+
+// hit from far away, a creature remembers it and comes for Gabo
+{const h0=hurt;hurt=function(e,d,s){const b=e.hp;h0(e,d,s);if(e.hp>0&&e.hp<b&&!e.boss&&hyp(e.x-gabo.x,e.z-gabo.z)>14){e.gal=T0+12;e.lost=0;e.off=0}}}

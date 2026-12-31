@@ -31,4 +31,5 @@ kislap.js
 tudla.js
 wakas.js
 gaan2.js
+ayos.js
 boot.js

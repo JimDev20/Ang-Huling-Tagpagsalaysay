@@ -1,7 +1,7 @@
 // The rest of the Adarna story, in the order of the old poem:
 // 8 Don Juan is beaten on the road, 9 the bird tells the king, 10 the well of Armenya, 11 the eagle,
 // 12 Reyno de los Cristales and the escape, 13 the forgotten promise and the wedding.
-into=sc;const leo=mk({babae:1,skin:'#c89472',hair:'#1c1310',hair2:'#33231b',long:1,shirt:'#f0d8e0',vest:'#8a3a6a',pants:'#c86a8a',boot:'#7a3a4a',sash:'#e8c060',trim:'#f4e0a0',mood:'alala'},q=>add(q.h,new THREE.TorusGeometry(.13,.014,6,24),q.gold,0,.12,0,1.4));
+into=sc;const leo=mk({babae:1,ganda:1,buhok:'alon',skin:'#c89472',hair:'#1c1310',hair2:'#33231b',long:1,shirt:'#f0d8e0',vest:'#8a3a6a',pants:'#c86a8a',boot:'#7a3a4a',sash:'#e8c060',trim:'#f4e0a0',mood:'alala'},q=>add(q.h,new THREE.TorusGeometry(.13,.014,6,24),q.gold,0,.12,0,1.4));
 into=root;const mar=WL.find(w=>w.id=='cristales').ally(),MP={x:CX+9,z:63.5};mar.x=MP.x-1.8;mar.z=MP.z+1.4;mar.y=hgt(mar.x,mar.z);mar.ry=-.6;
 const coach=grp(root,MP.x+1,hgt(MP.x,MP.z),MP.z,1.2);{const g=P('#e8b83c',{metalness:.5,roughness:.3,emissive:col('#4a3406')}),w=P('#fff4d8');add(coach,sph(1.15),g,0,1.55,0,0,0,0,.9,1,1.2);for(const s of[-1,1]){add(coach,cyl(.42,.42,.12,18),CZ(),s*.98,1.7,0,0,0,PI/2);for(const z of[-1,1]){add(coach,new THREE.TorusGeometry(.55,.07,6,22),g,s*.95,.58,z*.95,0,PI/2);for(let i=0;i<4;i++)add(coach,box(.05,1.05,.05),g,s*.95,.58,z*.95,i*.785)}}salakot(coach,0,2.4,0,.8,.9,'#f4ead0');for(let i=0;i<8;i++)add(coach,sph(.1),w,cos(i*.785)*.85,2.35,sin(i*.785)*1.05);for(const s of[-1,1])tub(coach,[[s*.4,.7,1.2],[s*.4,.9,3]],[.05,.05],g,{k:6,n:5});bake(coach)}
 const cHorse=mkHorse('#f2eee4','#d8cdb8',MP.x+1+sin(1.2)*2.7,MP.z+cos(1.2)*2.7,1.2);horseStep(cHorse,.01);
