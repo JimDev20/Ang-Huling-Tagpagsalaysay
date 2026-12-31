@@ -26,6 +26,7 @@ Libreng 3D action RPG para sa browser at Android phone. Ikaw si Gabo, isang bata
 - **Pagpili ng target.** Pindutin ang halimaw para makita ang level nito. Doon tatama ang atake at mga power.
 - **Balanseng laban.** Nakakaganti ang mga halimaw kahit sunod-sunod ang atake mo, at mahirap talunin ang mas mataas ang level.
 - **Pahiga ang laro sa phone.**
+- **Natural na galaw at tauhan.** Hindi dumudulas ang paa sa pagtakbo, may yuko at salo ang pagtalon, at magkakaiba ang hitsura ng bawat damit, pareho sa Bag at sa katawan ni Gabo.
 - **Magaan na graphics.** Kusang gumagaan ang laro sa mahinang phone. Puwede ring pumili ng Awto, Magaan o HD sa Bag > Libro.
 - **May wakas, pero tuloy ang laro.** May maikling video pagkatapos ng kasal. Puwede ka pa ring gumala sa Berbanya, at bukas na ang daan sa susunod na aklat.
 - **Si Don Juan.** Sumasama siya sa mga misyong bahagi ng kuwento niya, at lumalakas kasabay ng level ni Gabo.

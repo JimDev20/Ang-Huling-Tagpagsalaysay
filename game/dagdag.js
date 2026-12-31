@@ -115,7 +115,7 @@ const KAWAL=[],kwLook=i=>({skin:['#a9714a','#b98257','#8f5c3a','#9a6440'][i%4],h
  const mkK=(i,x,z,ry,way)=>{into=sc;const A=mk(kwLook(i),gear);into=sc;Object.assign(A,{x,z,y:hgtB(x,z),ry,way,wi:0,wt:1});const act={x,z,r:2.2,label:'Kausapin ang kawal',fn(){face2(A,gabo);face2(gabo,A);WHO.T=['Kawal ng Berbanya',A];say([['T',L[i%L.length],'laban']])}};A.act=act;A.r0=ry;actsB.unshift(act);A.q.g.visible=false;if(!way){A.c={x,z,r:.45};colsB.push(A.c)}KAWAL.push(A)};
  spot.forEach(([x,z,ry],i)=>{const p=badB(x,z)||colsB.some(c=>hyp(c.x-x,c.z-z)<c.r+.5)?freeSpot(x,z):{x,z};mkK(i,p.x,p.z,ry)});
  const clear=(x0,x1,z)=>{for(let x=x0;x<=x1;x+=.6)if(badB(x,z)||colsB.some(c=>hyp(c.x-x,c.z-z)<c.r+.6))return false;return true};[[-33,-13],[13,33]].forEach(([a,b],i)=>{for(const o of[0,1.2,-1.2,2,-2])if(clear(CX+a,CX+b,82+o)){mkK(8+i,CX+a,82+o,PI/2,[[CX+a,82+o],[CX+b,82+o]]);break}});
- const w0=wildStep;wildStep=function(dt,t){w0(dt,t);if(cw)return;for(const A of KAWAL){const d=hyp(A.x-gabo.x,A.z-gabo.z);let v=0;if(A.way&&mode=='play'){const[x,z]=A.way[A.wi],q=hyp(x-A.x,z-A.z);if(A.wt>0)A.wt-=dt;else if(q<.2){A.wi^=1;A.wt=3}else if(d>1.5){v=1.4;A.ry=turn(A.ry,Math.atan2(x-A.x,z-A.z),1-Math.exp(-6*dt));A.x+=(x-A.x)/q*v*dt;A.z+=(z-A.z)/q*v*dt}A.act.x=A.x;A.act.z=A.z;A.y=hgtB(A.x,A.z);A.ph+=v*dt*2.5}else if(!A.way&&d>6&&mode=='play')A.ry=A.r0;
+ const w0=wildStep;wildStep=function(dt,t){w0(dt,t);if(cw)return;for(const A of KAWAL){const d=hyp(A.x-gabo.x,A.z-gabo.z);let v=0;if(A.way&&mode=='play'){const[x,z]=A.way[A.wi],q=hyp(x-A.x,z-A.z);if(A.wt>0)A.wt-=dt;else if(q<.2){A.wi^=1;A.wt=3}else if(d>1.5){v=1.4;A.ry=turn(A.ry,Math.atan2(x-A.x,z-A.z),1-Math.exp(-6*dt));A.x+=(x-A.x)/q*v*dt;A.z+=(z-A.z)/q*v*dt}A.act.x=A.x;A.act.z=A.z;A.y=hgtB(A.x,A.z);A.ph+=v*dt*cad(v)}else if(!A.way&&d>6&&mode=='play')A.ry=A.r0;
   if(A.q.g.visible=d<46){A.to=move(A,v/5.4,t+A.x);A.to.a=[.36,1.12,.17];A.to.b=[-.4,.92,.17];pose(A,dt)}}}}into=sc;
 
 // ---- every kind of creature has one level of its own, and each level has a different kind ----
@@ -136,8 +136,8 @@ for(const e of foesB)if(!e.k&&!e.boss)e.k='aso';
 
 // ---- a fight with a boss closes the place until one of them falls ----
 let arena=null;
-// only story bosses, the boss of a cave, and the boss of a mission Gabo has taken close the ring; guards of a place never do
-function ringed(e){if(e.boss)return true;if(!e.elite||GUARD.some(g=>g.e===e))return false;if(cw)return cw.boss===e||!!(cw.lions&&cw.lions.includes(e));return MIS.some(q=>q.k=='elite'&&q.w.length==1&&q.w[0]==e.name&&rp.mis[q.id]!=null&&rp.mis[q.id]<q.n)}
+// only the bosses of the story close the ring; guards and the creatures of side missions never do
+function ringed(e){if(e.boss)return true;if(!e.elite||GUARD.some(g=>g.e===e))return false;return !!cw&&(cw.boss===e||!!(cw.lions&&cw.lions.includes(e)))}
 const arM=new THREE.Mesh(new THREE.CylinderGeometry(1,1,3.4,56,1,true),new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,uniforms:{t:{value:0},k:{value:0}},vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 u;uniform float t,k;void main(){float w=.55+.45*sin(u.x*150.+t*2.+sin(u.y*7.-t*3.)*1.4);float a=pow(1.-u.y,1.8)*(.35+.5*w);gl_FragColor=vec4(mix(vec3(1.,.45,.2),vec3(1.,.85,.45),w),a*k);}'}));arM.visible=false;arM.frustumCulled=false;sc.add(arM);
 {const w0=wildStep;wildStep=function(dt,t){w0(dt,t);const pl=mode=='play'&&!trial;
  if(arena&&(arena.e.hp<=0||st.hp<=0||arena.w!==cw||mode=='title'||trial||hyp(gabo.x-arena.x,gabo.z-arena.z)>arena.r+7)){if(arena.e.hp<=0)msg('Bukas na ang daan.',2);arena=null}

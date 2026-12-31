@@ -3,8 +3,8 @@
 const NAL=LATER.splice(LATER.findIndex(w=>w.id=='nalbuan'),1)[0],lam=()=>rp.la||(rp.la={s:0,k:0,w:[]}),inNal=()=>cw===NAL;
 WL.push(NAL);NAL.an='Lam-ang';
 const LSP=(z,o)=>({x:sin(z*.06)*7+o,z}),SALITA=[['Tinig',LSP(29,-4.6)],['Tapang',LSP(2,4.8)],['Pangalan',LSP(-17,-4.8)]],LNEED=6,BATA=.56;
-const namongan=()=>mk({skin:'#a9714a',hair:'#17110e',hair2:'#2c201a',long:1,shirt:'#f4ead4',vest:'#8a2f3a',pants:'#7a2a3a',boot:'#5b3a23',sash:'#e0b040',trim:'#f0d890',mood:'alala'},q=>{for(const s of[-1,1])add(q.h,sph(.028),q.gold,s*.15,-.04,.02)}),
- habi=()=>mk({skin:'#9c6844',hair:'#d8d2c4',hair2:'#b8b0a2',long:1,shirt:'#2f7f86',vest:'#e8d8b0',pants:'#35549a',boot:'#5a3a24',sash:'#c8432c',trim:'#fff6e3',mood:'ngiti'});
+const namongan=()=>mk({skin:'#a9714a',hair:'#17110e',hair2:'#2c201a',long:1,babae:1,shirt:'#f4ead4',vest:'#8a2f3a',pants:'#7a2a3a',boot:'#5b3a23',sash:'#e0b040',trim:'#f0d890',mood:'alala'},q=>{for(const s of[-1,1])add(q.h,sph(.028),q.gold,s*.15,-.04,.02)}),
+ habi=()=>mk({skin:'#9c6844',hair:'#d8d2c4',hair2:'#b8b0a2',long:1,babae:1,shirt:'#2f7f86',vest:'#e8d8b0',pants:'#35549a',boot:'#5a3a24',sash:'#c8432c',trim:'#fff6e3',mood:'ngiti'});
 function laGo(s,m){const f=lam();f.s=s;f.k=0;if(inNal())laFoes();save();sfx.ok();if(m)msg(m,4)}
 function laFoes(){const f=lam(),w=NAL;w.boss.hp=0;w.boss.on=0;const p=w.puno;if(f.s==3){if(p.hp<=0){p.hp=p.mx;p.on=0;p.x=p.hx;p.z=p.hz;p.s='idle';regrow(p)}}else p.hp=0;w.npc.sc=f.s>3?.8:BATA;w.npc.q.g.scale.setScalar(w.npc.sc)}
 {const b0=buildWorld;buildWorld=function(w){if(w!==NAL||w.g)return b0(w);w.st=10;b0(w);w.st=99.6;const keep=[into,cw];into=w.g;cw=w;

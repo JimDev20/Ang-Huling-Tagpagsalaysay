@@ -36,6 +36,6 @@ Object.assign(sfx,{
  step(o){const k=vary(.18);if(o=='bato'){air(0,.05,1900*k,900,1,.075,{at:.08});thud(0,190*k,.05,.07)}else if(o=='kahoy'){struck(0,185*k,WOODP,.09,.085);air(0,.04,900*k,500,1,.04,{at:.1})}else if(o=='tubig')air(0,.16,900*k,1700*k,1.1,.09,{at:.3});else{air(0,.085,1500*k,650,.7,.085,{at:.3});thud(0,95*k,.06,.05)}}});
 // feet: a sound each time a foot lands, by what is underfoot
 {const s0=step;let far=0,air0=0,cr=2;step=function(dt){const x=gabo.x,z=gabo.z;s0(dt);if(!ac||ac.state!='running'||mode!='play')return;const m=hyp(gabo.x-x,gabo.z-z);if(jy>.15)air0=1;else if(air0){air0=0;sfx.step(cw&&cw.room?'kahoy':'');thud(0,85,.1,.16)}
- if(m<1.5&&jy<=.05&&!climb&&!wallC){far+=m;const g=mounted?1.9:1.25;if(far>g){far=0;const rd=cw?.0:roadB(gabo.x,gabo.z);if(!swim)sfx.step(cw&&cw.room?(cw.cave?'bato':'kahoy'):upR?'kahoy':rd>.5?'bato':'');else sfx.step('tubig')}}
+ if(m<1.5&&jy<=.05&&!climb&&!wallC){far+=m;const g=mounted?1.9:strideL(gabo.v)/2;if(far>g){far=0;const rd=cw?.0:roadB(gabo.x,gabo.z);if(!swim)sfx.step(cw&&cw.room?(cw.cave?'bato':'kahoy'):upR?'kahoy':rd>.5?'bato':'');else sfx.step('tubig')}}
  // birds by day and crickets by night, far away
  if(!cw&&(cr-=dt)<0){const n=isNight();cr=n?1.1+R()*2.2:2.5+R()*5;if(n){const f=4100*vary(.06);for(let i=0;i<4;i++)struck(i*.055,f,[[1,1,1]],.035,.012,{wet:.3})}else{const f=2300+R()*1500;for(let i=0;i<2+R()*3;i++)struck(i*.13,f*vary(.12),[[1,1,1]],.1,.016,{drop:R()<.5?1.35:.75,wet:.6})}}}}

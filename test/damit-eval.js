@@ -1,0 +1,2 @@
+(()=>{GAME.auto=false;const D=Object.keys(IT).filter(k=>IT[k].s=='damit'),b=document.createElement('div');b.style.cssText='position:fixed;inset:0;z-index:99999;background:#184a4f;display:flex;flex-wrap:wrap;color:#fff;font:14px sans-serif';const seen=new Set();for(const k of D){const r=shoot3(k);seen.add(r);b.innerHTML+=`<div style="width:160px;text-align:center;margin:4px"><img src="${r}" width="130" height="130"><br>${IT[k].n}</div>`}document.body.append(b);return D.length+' outfits, '+seen.size+' different pictures; wearing '+rp.eq.damit})()
+//SHOT
