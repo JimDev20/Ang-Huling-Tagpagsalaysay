@@ -2,7 +2,7 @@
 // ---- what is needed before someone will talk ----
 var vig=100,vigW=0,tired=false,heatT=0;const DASHC=()=>24-Math.min(8,rp.sk.liksi);
 function joined(){return st.stage>2||st.stage==2&&!!rp.joined}
-const lvN=n=>['Level '+n,()=>st.lv>=n],misN=n=>[n+' natapos na misyon sa Quest Board',()=>MIS.filter(q=>rp.done.includes(q.id)).length>=n];
+const lvN=n=>['Level '+n,()=>st.lv>=n],misN=n=>[n+' natapos na misyon mula sa Quest Board',()=>MIS.filter(q=>rp.done.includes(q.id)).length>=n];
 for(const q of MIS)q.g=Math.round(q.g*.6);for(const k in PRICE)PRICE[k]=Math.max(1,Math.round(PRICE[k]*.7));
 const REQ={
 sama:{t:'Isama si Don Juan sa gubat',on:()=>st.stage==2,at:juan,w:'J',l:'Hindi pa kita maisasama, Gabo. Delikado sa gubat.',need:[['Sariling sandata',()=>armed()],lvN(2)]},
@@ -25,7 +25,7 @@ WHO.T2=['Kawal ng palasyo',king];
 // a beaten Gabo always wakes where his story began
 function toStart(){if(cw){const k=cw;swapWorld(null,{x:CX-.4,z:VZ-1.2});showWorld(null);if(k.chase)k.chase={t:2,i:0}}mounted=false;carry=false;climb=null;swim=false;dive=0;jy=vy=0;vig=100;tired=false;heatT=0;gabo.x=CX-.4;gabo.z=VZ-1.2;gabo.ry=.15;yaw=0;gabo.v=0;safe=2;if(st.stage==1&&!rp.water)st.stage=0;if(joined()&&!juan.wait){juan.x=gabo.x-1.8;juan.z=gabo.z+1.4}else if(st.stage<3){juan.x=CX-6.5;juan.z=VZ+3.5;juan.ry=-2.4}staging()}
 {const d0=drawBag;drawBag=function(){d0();const L=$('bagl');
- if(tab=='libro'||tab=='misyon'){const r=nextReq();if(r&&lacks(r).length)L.insertAdjacentHTML('afterbegin','<h3 class="hd">'+r.t+'</h3>'+r.need.map(n=>{const ok=n[1]();return'<div class="it '+(ok?'on':'')+'"><div><b>'+n[0]+'</b><small>'+(ok?'Tapos na':'Kulang pa')+'</small></div></div>'}).join(''))}
+ if(tab=='misyon'&&!spot){const r=nextReq();if(r&&lacks(r).length)L.insertAdjacentHTML('afterbegin','<h3 class="hd">'+r.t+'</h3>'+r.need.map(n=>{const ok=n[1]();return'<div class="it '+(ok?'on':'')+'"><div><b>'+n[0]+'</b><small>'+(ok?'Tapos na':'Kulang pa')+'</small></div></div>'}).join(''))}
  if(tab=='tindahan'&&spot&&spot.S&&spot.S.book)L.insertAdjacentHTML('beforeend',TBOOK.map(b=>'<div class="it '+(hasB(b.k)?'on':'')+'">'+pic('t_libro',48)+'<div><b>'+b.n+'</b><small>'+b.d+'</small></div>'+btn('tbook',b.k,hasB(b.k)?'Nasa iyo na':b.p+' ginto',hasB(b.k)||rp.gold<b.p)+'</div>').join(''));
  if(spot&&spot.C===CRAFT.gamot)L.insertAdjacentHTML('beforeend','<h3 class="hd">Gamot para sa mga kuweba</h3>'+Object.keys(SIP).map(k=>'<div class="it">'+pic('pot',48)+'<div><b>'+SIP[k].n+' ('+(rp[k]||0)+')</b><small>'+SIP[k].d+' 3 minuto. 40 ginto at 2 halaman.</small></div>'+btn('brew',k,'Ipagawa',rp.gold<40||rp.herb<2)+'</div>').join(''));
  if(tab=='gamit'&&!spot){const o=Object.keys(SIP).filter(k=>rp[k]>0);if(o.length)L.insertAdjacentHTML('beforeend','<h3 class="hd">Gamot sa init at lamig</h3>'+o.map(k=>'<div class="it">'+pic('pot',42)+'<div><b>'+SIP[k].n+' ('+rp[k]+')</b><small>'+SIP[k].d+'</small></div>'+btn('sip',k,'Inumin',false)+'</div>').join(''))}}}

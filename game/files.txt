@@ -23,5 +23,9 @@ tunog.js
 buhay.js
 hari.js
 albanya.js
+aklat.js
 mobile.js
+kislap.js
+tudla.js
+wakas.js
 boot.js

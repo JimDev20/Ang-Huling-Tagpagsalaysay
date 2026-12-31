@@ -5,7 +5,7 @@
 const LVK={buwaya:8,nono:7,sigbin:9,wakwak:9,aswang:10,tiyanak:9,angon:11,mampak:11,berbe:12,olimaw:12,laho:13,arima:14,bantay:13,kabayo:14};
 function lvUp(e,l){e.lvl=l;const m=1+.22*(l-1);e.mx=Math.round(e.mx*1.6*m);if(e.hp>0)e.hp=e.mx;e.dmg=Math.round((e.dmg||8)*(1+.1*(l-1)));e.g.scale.multiplyScalar(e.elite?1:1.25);e.r*=e.elite?1:1.15;return e}
 // a creature above Gabo's level is harder to hurt
-const lvK=e=>Math.max(.3,1-.07*Math.max(0,(e.lvl||1)-st.lv));
+const GAPK=[1,.72,.46,.24,.09,.035,.02],lvK=e=>GAPK[Math.min(6,Math.max(0,(e.lvl||1)-st.lv))];
 const xpOf=e=>{const l=e.lvl||1,b=(8+3*l)*(e.boss?15:e.elite?8:1);return Math.round(l<st.lv-4?b*.3:b)};
 {const names={'Haring Sigbin':12,'Inang Mampak':14,'Matandang Laho':16};for(const e of foesB)if(!e.boss)lvUp(e,names[e.name]||(e.k?LVK[e.k]:e.z>30?1:e.z>12?2:4));boss.lvl=6;boss.hp=boss.mx=900}
 {const s0=spawn;spawn=function(l,k,x,z,o){return lvUp(s0(l,k,x,z,o),o&&o.lvl||(LVK[k]||10)+(R()*2|0))};const b0=buildWorld;buildWorld=function(w){b0(w);const b=w.boss;if(b&&!b.lvl){b.lvl=w.id=='balon'?11:16;b.hp=b.mx=w.id=='balon'?2200:3200}}}

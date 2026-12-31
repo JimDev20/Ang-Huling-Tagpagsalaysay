@@ -21,7 +21,12 @@ Libreng 3D action RPG para sa browser at Android phone. Ikaw si Gabo, isang bata
 - **Mga boss.** Kapag nagsara ang lugar, hindi ka makakaalis hangga't walang natatalo. Hindi na bumabalik ang natalong malalaking boss.
 - **Pag-akyat.** Puwedeng umakyat sa mga bubong at puno.
 - **Loot at paggawa.** Damputin ang loot, ibenta, o ipagawa bilang sandata, damit at anting-anting.
-- **Mga kuweba, misyon at lihim.** Nase-save sa Libro ang mga nabasang lihim.
+- **Mga kuweba, misyon at lihim.** Kinukuha ang misyon sa Quest Board o sa mga kawal, hanggang tatlo ang sabay. May sariling pahina sa Bag ang mga nabasang lihim.
+- **Aklat ng mga Halimaw.** May larawan, level, kahinaan, tirahan at pinagmulang alamat ng bawat kalaban, at kung paano ito lalabanan. Nabibili sa Tindahan ng Aklat.
+- **Pagpili ng target.** Pindutin ang halimaw para makita ang level nito. Doon tatama ang atake at mga power.
+- **Balanseng laban.** Nakakaganti ang mga halimaw kahit sunod-sunod ang atake mo, at mahirap talunin ang mas mataas ang level.
+- **Pahiga ang laro sa phone.**
+- **May wakas, pero tuloy ang laro.** May maikling video pagkatapos ng kasal. Puwede ka pa ring gumala sa Berbanya, at bukas na ang daan sa susunod na aklat.
 - **Si Don Juan.** Sumasama siya sa mga misyong bahagi ng kuwento niya, at lumalakas kasabay ng level ni Gabo.
 - **Palasyo ng Berbanya.** Puwedeng pasukin ang mga silid, at makausap ang hari at reyna.
 - **Tatlong save slot.** Magkakahiwalay ang save ng browser, ng Android app at ng bawat device.
@@ -62,6 +67,17 @@ I-download ang repo at buksan ang `game/index.html` sa browser. Kailangan ng int
 
 Binubuo ng GitHub Actions ang APK tuwing may pagbabago sa `game/` o `android/`. Sinusubukan muna itong buksan sa Android emulator na walang internet bago ilagay sa [Releases](https://github.com/JimDev20/Ang-Huling-Tagpagsalaysay/releases/tag/apk). Pangsubok lang ang signing key na nasa repo.
 
+## Paano sinusubok ang laro
+
+Bago ilabas ang bagong version, isang script ang naglalaro bilang "makulit na manlalaro". Tumatakbo, umaatake, bumibili at pumipindot ito kahit saan, sa Berbanya at sa bawat mundo. Hinahanap nito ang:
+
+- crash, na-stuck na screen at maling bilang
+- pagkahulog sa ilalim ng lupa
+- save na nag-iiba kapag binuksan ulit
+- memory na patuloy na lumalaki
+
+Sinusukat din ang laban ng Level 8 kontra halimaw na Level 8 at 13, at kung may magkakapatong na button sa pitong sukat ng screen. Nasa folder na `test` ang mga script. Ang paraan ay natutunan sa [Game Programming Patterns](https://github.com/munificent/game-programming-patterns) ni Robert Nystrom.
+
 ## Kalagayan
 
 Ginagawa pa ang laro. Hindi pa ito nasusubukan sa maraming uri ng phone. Kung may makita kang bug, magbukas ng [Issue](https://github.com/JimDev20/Ang-Huling-Tagpagsalaysay/issues).
@@ -70,3 +86,4 @@ Ginagawa pa ang laro. Hindi pa ito nasusubukan sa maraming uri ng phone. Kung ma
 
 - Halaw ang kuwento sa *Ibong Adarna*, isang lumang korido ng Pilipinas, at sa *Florante at Laura* ni Francisco Balagtas.
 - Gumagamit ng [three.js](https://threejs.org) (MIT License) at ng mga font na Lilita One at Baloo 2 (SIL Open Font License).
+- Ang mga larawan ng effects ay mula sa [Particle Pack ni Kenney](https://github.com/Calinou/kenney-particle-pack) (CC0).

@@ -1,0 +1,6 @@
+(()=>{const o=[];st.stage=99;st.lv=20;rp.joined=1;rp.own.push('bolo');rp.eq.sandata='bolo';st.bd=[];GAME.auto=false;rp.clk=(rp.clk||0)+((22-hourOf()+24)%24)*DAYL/24;rp.mis={};
+const go=(e,n)=>{for(let i=0;i<4;i++){mode='play';step(.033)}for(const f of foes)f.on=0;if(e.hp<=0)e.hp=e.mx;e.x=e.hx;e.z=e.hz;gabo.x=gabo.ox=e.x+4;gabo.z=gabo.oz=e.z;for(let i=0;i<14;i++){mode='play';st.hp=st.mx=9999;for(const f of foes)if(f!==e){f.on=0}e.on=1;step(.033)}const r=!!arena&&arena.e===e,any=arena&&arena.e.name;gabo.x=gabo.ox=CX;gabo.z=gabo.oz=100;for(let i=0;i<4;i++){mode='play';step(.033)}return n+' '+(r?'RING':any?'other '+any:'free')};
+o.push('GUARDS '+GUARD.map(g=>go(g.e,g.n)).join(', '));rp.mis.bantay=0;o.push('with guard mission: '+go(GUARD[4].e,GUARD[4].n));delete rp.mis.bantay;
+for(const id of['m1','m2','m3']){const q=MIS.find(q=>q.id==id),e=foesB.find(e=>e.name==q.w[0]),a=go(e,e.name);rp.mis[id]=0;o.push(a+' -> mission taken: '+go(e,'').trim())}
+boss.hp=boss.mx;st.stage=4;o.push(go(boss,boss.name));
+st.stage=99;rp.fl={s:1,k:0,a:0,b:0};swapWorld(ALB);const l=ALB.lions[0];gabo.x=gabo.ox=l.x+3;gabo.z=gabo.oz=l.z;l.on=1;for(let i=0;i<10;i++){mode='play';st.hp=9999;step(.033)}o.push('lions '+(arena?'RING':'free'));return o.join(' | ')})()
