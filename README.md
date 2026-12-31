@@ -1,8 +1,10 @@
 # Gabo: Ang Huling Tagapagsalaysay
 
-Libreng 3D action RPG na nilalaro sa browser. Ikaw si Gabo, isang batang napasok sa kuwento ng Ibong Adarna. Tulungan si Don Juan at tapusin ang kuwentong muntik nang makalimutan.
+Libreng 3D action RPG para sa browser at Android phone. Ikaw si Gabo, isang batang napasok sa kuwento ng Ibong Adarna. Tulungan si Don Juan at tapusin ang kuwentong muntik nang makalimutan.
 
-**[Laruin ngayon](https://jimdev20.github.io/Ang-Huling-Tagpagsalaysay/)**. Walang kailangang i-install.
+**[Laruin sa browser](https://jimdev20.github.io/Ang-Huling-Tagpagsalaysay/)**. Walang kailangang i-install.
+
+**[I-download ang Android app (APK)](https://github.com/JimDev20/Ang-Huling-Tagpagsalaysay/releases/download/apk/Gabo.apk)**. Hindi kailangan ng internet kapag na-install na.
 
 ![Si Gabo sa bubong ng isang bahay sa Gitnang Bayan](docs/laro.png)
 
@@ -14,7 +16,17 @@ Libreng 3D action RPG na nilalaro sa browser. Ikaw si Gabo, isang batang napasok
 - **Pag-akyat.** Puwedeng umakyat sa mga bubong at puno.
 - **Loot at paggawa.** Damputin ang loot, ibenta, o ipagawa bilang sandata, damit at anting-anting.
 - **Mga kuweba, misyon at lihim.** Nase-save sa Libro ang mga nabasang lihim.
-- **Tatlong save slot.** Nasa browser mo lang ang save, kaya hiwalay ang sa computer at sa phone.
+- **Si Don Juan.** Sumasama siya sa mga misyong bahagi ng kuwento niya, at lumalakas kasabay ng level ni Gabo.
+- **Palasyo ng Berbanya.** Puwedeng pasukin ang mga silid, at makausap ang hari at reyna.
+- **Tatlong save slot.** Magkakahiwalay ang save ng browser, ng Android app at ng bawat device.
+
+## I-install sa Android
+
+1. Buksan sa phone ang [link ng APK](https://github.com/JimDev20/Ang-Huling-Tagpagsalaysay/releases/download/apk/Gabo.apk) at i-download ito.
+2. Buksan ang na-download na file. Kapag nagtanong ang phone, payagan ang pag-install mula sa browser na ginamit mo.
+3. Pindutin ang **Install**, saka buksan ang **Gabo**.
+
+Kailangan ng Android 8 pataas. Para mag-update, i-install lang ang bagong APK sa ibabaw ng luma. Mananatili ang save basta hindi mo ina-uninstall ang app.
 
 ## Mga kontrol
 
@@ -32,12 +44,17 @@ Libreng 3D action RPG na nilalaro sa browser. Ikaw si Gabo, isang batang napasok
 | Umakyat sa bubong | Space habang nakaharap sa pader | Talon habang nakaharap sa pader |
 | Makipag-usap, pumasok | E | Pindutin ang lumalabas na button |
 | Damputin ang loot | E | Larawan ng kamay |
+| Mag-scroll sa Bag | Gulong ng mouse o gintong bar sa kaliwa | Daliri o gintong bar sa kaliwa |
 | Bag at profile | I | Mukha ni Gabo |
 | Mapa | M | Maliit na mapa |
 
 ## Laruin mula sa sariling computer
 
 I-download ang repo at buksan ang `game/index.html` sa browser. Kailangan ng internet para ma-load ang three.js at mga font.
+
+## Paano nabubuo ang APK
+
+Binubuo ng GitHub Actions ang APK tuwing may pagbabago sa `game/` o `android/`. Sinusubukan muna itong buksan sa Android emulator na walang internet bago ilagay sa [Releases](https://github.com/JimDev20/Ang-Huling-Tagpagsalaysay/releases/tag/apk). Pangsubok lang ang signing key na nasa repo.
 
 ## Kalagayan
 
@@ -46,4 +63,4 @@ Ginagawa pa ang laro. Hindi pa ito nasusubukan sa maraming uri ng phone. Kung ma
 ## Pinanggalingan
 
 - Halaw ang kuwento sa *Ibong Adarna*, isang lumang korido ng Pilipinas.
-- Gumagamit ng [three.js](https://threejs.org) (MIT License) at ng mga font na Lilita One at Baloo 2.
+- Gumagamit ng [three.js](https://threejs.org) (MIT License) at ng mga font na Lilita One at Baloo 2 (SIL Open Font License).

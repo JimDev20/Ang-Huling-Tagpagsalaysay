@@ -15,3 +15,5 @@ SESSION.md
 test/snap/
 test/test.html
 test/mapa.json
+build-apk/
+Gabo.apk

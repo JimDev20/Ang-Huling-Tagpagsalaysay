@@ -1,0 +1,39 @@
+name: APK
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['game/**', 'android/**', '.github/workflows/apk.yml']
+concurrency: {group: apk, cancel-in-progress: true}
+permissions: {contents: write}
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: bash android/build.sh ${{ github.run_number }}
+      - name: Phone emulator
+        timeout-minutes: 20
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          T=$ANDROID_HOME/cmdline-tools/latest/bin; I='system-images;android-34;google_apis;x86_64'
+          yes | $T/sdkmanager --install emulator platform-tools "$I" > /dev/null
+          export ANDROID_AVD_HOME=$HOME/.android/avd; mkdir -p $ANDROID_AVD_HOME
+          echo no | $T/avdmanager create avd -n gabo -k "$I" -d pixel_5
+          export PATH=$ANDROID_HOME/platform-tools:$PATH
+          $ANDROID_HOME/emulator/emulator -avd gabo -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096 > emu.log 2>&1 &
+          adb wait-for-device
+          for i in $(seq 90); do [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 4; done
+          bash android/test.sh
+      - name: Pictures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: pictures, path: "apk*.*", if-no-files-found: ignore}
+      - name: Release
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          gh release view apk > /dev/null 2>&1 || gh release create apk --target main --title "Gabo para sa Android" --notes "I-download ang Gabo.apk at i-install sa Android 8 pataas. Buong laro na ito at hindi kailangan ng internet."
+          gh release upload apk Gabo.apk apk-1.png apk-2.png --clobber
