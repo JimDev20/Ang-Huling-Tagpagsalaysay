@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # Builds Gabo.apk with only the Android SDK (runs on GitHub, see .github/workflows/apk.yml)
-set -euo pipefail
+set -Eeuo pipefail
+trap 'echo "::error title=Build::line $LINENO: $BASH_COMMAND"' ERR
 cd "$(dirname "$0")/.."
 VER=${1:-1}; O=build-apk; rm -rf $O; mkdir -p $O/assets/game $O/classes $O/dex
-BT=$(ls -d "$ANDROID_HOME"/build-tools/* | grep -v -- - | sort -V | tail -1)
+BT=$(ls -d "$ANDROID_HOME"/build-tools/* | grep -v rc | sort -V | tail -1)
 JAR=$ANDROID_HOME/platforms/android-34/android.jar; [ -f "$JAR" ] || JAR=$(ls "$ANDROID_HOME"/platforms/android-[0-9]*/android.jar | sort -V | tail -1)
 G=$O/assets/game
 get(){ curl -sfL --retry 3 "$1" -o "$G/$2"; echo "$3  $G/$2" | sha256sum -c -; }
