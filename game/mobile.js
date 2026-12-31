@@ -30,3 +30,12 @@ const SCORE=[
 
 // the small map always sits below the mission box
 {const f=()=>{const q=$('q'),m=$('mm');m.style.top='';if(!q.offsetHeight)return;const b=q.offsetTop+q.offsetHeight+8;if(m.offsetTop<b)m.style.top=b+'px'};new ResizeObserver(f).observe($('q'));addEventListener('resize',f)}
+
+// ---- few words on screen: the mission folds into a star and a distance, notes are small and off the centre ----
+document.head.insertAdjacentHTML('beforeend',`<style>#q{pointer-events:auto!important;cursor:pointer}#q3{display:none;align-items:center;gap:7px;font:700 17px "Baloo 2"}#q3 svg{width:22px;height:22px}#q.sm #q1,#q.sm #q2,#q.sm br{display:none!important}#q.sm #q3{display:flex}#q.sm{padding:5px 12px!important;border-radius:20px}
+#m{left:14px!important;top:134px!important;transform:none!important;width:auto!important;max-width:min(250px,46vw)!important;font:600 15px/1.25 "Baloo 2",sans-serif!important;text-align:left!important;padding:5px 11px!important;border-radius:10px!important;background:#123c40b8!important}</style>`);
+$('q').insertAdjacentHTML('beforeend','<span id="q3"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4l8.600 18.400 20 2.600-14.700 13.900 3.700 20L32 49.200 14.400 58.900l3.700-20L3.400 25l20-2.600z" fill="#f2c43a" stroke="#123c40" stroke-width="3"/></svg><span></span></span>');
+$('q').setAttribute('role','button');$('q').setAttribute('aria-label','Buksan ang misyon');
+{const q=$('q'),t=q.querySelector('#q3 span');let base='',tm=0;const fold=()=>{clearTimeout(tm);tm=setTimeout(()=>mode=='play'?q.classList.add('sm'):fold(),5000)},open=()=>{q.classList.remove('sm');fold()};
+ new MutationObserver(()=>{const s=$('q2').textContent,b=$('q1').textContent+s.replace(/\(?\d+ m\)?/,''),d=/\d+ m\b/.exec(s)||/\d+ \/ \d+/.exec(s);t.textContent=d?d[0]:'';if(b!=base){base=b;open()}}).observe($('q2'),{childList:true,characterData:true,subtree:true});
+ q.addEventListener('click',()=>q.classList.contains('sm')?open():q.classList.add('sm'))}
