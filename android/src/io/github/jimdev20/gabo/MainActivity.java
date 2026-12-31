@@ -44,7 +44,7 @@ public class MainActivity extends Activity {
       @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) { return open(r.getUrl().toString()); }
       @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) { return !r.getUrl().toString().startsWith(HOME); }
       @Override public void onPageFinished(WebView v, String url) {
-        v.evaluateJavascript("(function(){try{setTouch(true);return 'three '+THREE.REVISION+' mode '+mode+' picture '+ren.domElement.width+'x'+ren.domElement.height+' font '+document.fonts.check('20px \"Lilita One\"')+' touch '+('ontouchstart' in window)}catch(e){return 'FAILED '+e}})()", x -> Log.i("GABO", "READY " + x));
+        v.evaluateJavascript("(function(){try{touch=true;setTouch();return 'three '+THREE.REVISION+' mode '+mode+' picture '+ren.domElement.width+'x'+ren.domElement.height+' font '+document.fonts.check('20px \"Lilita One\"')+' touch '+('ontouchstart' in window)}catch(e){return 'FAILED '+e}})()", x -> Log.i("GABO", "READY " + x));
       }
       @Override public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) { Log.e("GABO", "ERROR renderer gone"); recreate(); return true; }
     });
