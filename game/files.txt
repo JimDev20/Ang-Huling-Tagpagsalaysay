@@ -32,4 +32,6 @@ tudla.js
 wakas.js
 gaan2.js
 ayos.js
+boses.js
+totoo.js
 boot.js

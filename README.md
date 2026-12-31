@@ -92,3 +92,4 @@ Ginagawa pa ang laro. Hindi pa ito nasusubukan sa maraming uri ng phone. Kung ma
 - Halaw ang kuwento sa *Ibong Adarna*, isang lumang korido ng Pilipinas, sa *Florante at Laura* ni Francisco Balagtas, at sa *Biag ni Lam-ang*, epiko ng mga Ilokano.
 - Gumagamit ng [three.js](https://threejs.org) (MIT License) at ng mga font na Lilita One at Baloo 2 (SIL Open Font License).
 - Ang mga larawan ng effects ay mula sa [Particle Pack ni Kenney](https://github.com/Calinou/kenney-particle-pack) (CC0).
+- Ang mga tunog ng sandata, halimaw, barya at mahika ay mula sa [RPG Sound Pack](https://opengameart.org/content/rpg-sound-pack) (CC0).

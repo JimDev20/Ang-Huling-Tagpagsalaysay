@@ -1,0 +1,7 @@
+(async()=>{GAME.auto=false;st.stage=99;st.lv=20;mode='play';if(!ac){try{audio&&audio()}catch(e){}}if(!ac)ac=new AudioContext();if(!window.mg||!mg){}const out=['ac '+ac.state];sndKit();ttLoad();await new Promise(r=>setTimeout(r,2500));out.push('ready '+Object.keys(TT).length+'/'+Object.keys(BOSES).length);
+let n=[];const t0=tt;tt=function(...a){const r=t0(...a);n.push(a[0].split(' ')[0]+(r?'':'!'));return r};
+for(const w of['kamay','tungkod','bolo']){rp.eq.sandata=w;n=[];for(const k of['sw','hit','hurt','pick','cast','roar','splash','door'])sfx[k]();out.push(w+': '+n.join(' '))}
+const pk={};for(const k in TT){const d=TT[k].getChannelData(0);let m=0;for(let i=0;i<d.length;i++)m=Math.max(m,Math.abs(d[i]));if(m<.05||m>1.1)pk[k]=m.toFixed(2)}out.push('too quiet or loud: '+JSON.stringify(pk));
+out.push('names: '+[...new Set(foes.map(e=>e.name||e.n))].map(x=>x+'>'+TINIG.find(t=>t[0].test(x||''))?.[1].split(' ')[0]).join(', '));
+st.pc=[1,1,1];out.push('armed '+armed()+' '+armed.toString().slice(0,80));const e=foes.find(e=>e.hp>0&&/Sigbin/.test(e.name));n=[];placeAll(e.x+2,e.z,0);hurt(e,5,0);n.push('|');T0+=2;hurt(e,99999,0);n.push('hp'+e.hp);for(let i=0;i<30;i++)step(1/60);out.push('foe '+n.join(' '));mode='bag';n=[];rp.eq.sandata='tungkod';dress();rp.eq.sandata='bolo';dress();rp.gold+=5;await new Promise(r=>setTimeout(r,400));rp.gold+=5;await new Promise(r=>setTimeout(r,300));out.push('bag '+n.join(' '));mode='play';return out.join('\n')})()
+//SHOT
