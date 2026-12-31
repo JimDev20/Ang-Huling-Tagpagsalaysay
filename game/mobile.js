@@ -50,3 +50,13 @@ const NWORD=[[/Kulang ang ginto/,'ginto',1],[/Puno na ang Bag|^Hanggang/,'bag',1
 function notePic(s){const q=$('q');q.querySelector('#q4').textContent=s;const h=NWORD.find(h=>h[0].test(s)&&(!h[3]||h[3].test(s)));if(!h){if(q.classList.contains('sm')){q.classList.remove('new');void q.offsetWidth;q.classList.add('new')}return''}
  const n=/\d+ \/ \d+/.exec(s)||(h[1]=='level'?/\d+/.exec(s):h[2]?null:/\+?\d+/.exec(s)),p=NPIC[h[1]]||AIC[h[1]];return`<span class="${h[2]?'no':''}">${p?`<svg viewBox="0 0 64 64" aria-hidden="true">${p}</svg>`:HAND}</span>${n?`<b>${n[0]}</b>`:''}`}
 $('q').addEventListener('click',()=>$('q').classList.remove('new'));
+
+// ---- a creature's name: small, no box, right above its head ----
+document.head.insertAdjacentHTML('beforeend',`<style>#hud #e,#e{left:0!important;top:0!important;width:auto!important;min-width:0;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;pointer-events:none;text-align:center;white-space:nowrap;font:700 13px/1.15 "Baloo 2",sans-serif}#e1{text-shadow:0 0 3px #000,0 1px 2px #000,0 0 6px #000}#e.hi #e1{color:#ff9a86}#e .bar{width:58px!important;height:4px!important;margin:2px auto 0!important;border:0!important;background:#0009}#e3{display:none!important}</style>`);
+const tagV=new THREE.Vector3(),tagB=new THREE.Box3();
+function tagE(e){const o=e.g;if(!o)return;if(e.hh==null){o.updateWorldMatrix(true,true);tagB.setFromObject(o);e.hh=cl(tagB.max.y-o.position.y,.6,e.boss?6:e.fy!=null?1.3:3.4)}
+ tagV.set(e.x,o.position.y+e.hh+.22,e.z).project(cam);const d=$('e'),on=tagV.z<1&&Math.abs(tagV.x)<1.05&&tagV.y>-1;d.style.opacity=on?1:0;d.classList.toggle('hi',!!over(e));
+ const w=d.offsetWidth/2,x=cl((tagV.x*.5+.5)*innerWidth,w+4,innerWidth-w-4),y=Math.max(34,(-tagV.y*.5+.5)*innerHeight);d.style.transform=`translate(${x}px,${y}px) translate(-50%,-100%)`}
+
+// choose how many to sell
+document.head.insertAdjacentHTML('beforeend',`<style>#bagd:has(.qty){flex-wrap:wrap}#bagd:has(.qty) .tx{flex:1 1 55%}#bagd:has(.qty) .bs{flex:1 1 100%;display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px;width:auto;max-width:none}.qty{display:flex;flex:none;align-items:center;gap:6px}.qty b{min-width:34px;text-align:center;font-size:20px}#bagd .qty button{flex:none;width:46px!important;min-width:0!important;height:44px;padding:0!important;font-size:21px!important}#bagd .qty button:last-child{width:58px!important;font-size:16px!important}#bagd .qty+button{flex:1 1 110px;min-width:0!important;height:44px}</style>`);

@@ -8,7 +8,7 @@ damit:{n:'Manahian ng Damit',i:'karabaw',c:'#35549a',f:k=>IT[k]&&(IT[k].s=='dami
 anting:{n:'Gawaan ng Anting-anting',i:'hilom',c:'#6a4a8a',f:k=>k=='lakas'||IT[k]&&IT[k].s=='anting'},
 gamot:{n:'Bahay ng Albularyo',i:'pot',c:'#4c8a45',f:k=>k=='pot'},
 habi:{n:'Habian ng Lubid at Banig',i:'banig',c:'#d8a03a',f:k=>k=='lubid'||k=='banig'}};
-const SHOPS=[{n:'Murang Tindahan',tier:1,i:'salakot',c:'#8a7a50'},{n:'Tindahan ng Manlalakbay',tier:2,i:'sibat',c:'#cf5a3c'},{n:'Tindahan ng Mandirigma',tier:3,i:'karabaw',c:'#2f8a8c'},{n:'Maharlikang Tindahan',tier:4,i:'maharlika',c:'#d8a03a'},{n:'Tindahan ng Aklat',book:1,i:'t_libro',c:'#c8432c'}];
+const SHOPS=[{n:'Murang Tindahan',tier:1,i:'salakot',c:'#8a7a50'},{n:'Tindahan ng Manlalakbay',tier:2,i:'sibat',c:'#cf5a3c'},{n:'Tindahan ng Mandirigma',tier:3,i:'kbakal',c:'#2f8a8c'},{n:'Maharlikang Tindahan',tier:4,i:'maharlika',c:'#d8a03a'},{n:'Tindahan ng Aklat',book:1,i:'t_libro',c:'#c8432c'}];
 
 // ---- signs drawn from the same pictures as the Bag ----
 const signTex=k=>{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d'),t=new THREE.CanvasTexture(c),base=()=>{g.fillStyle='#fbf1dc';g.strokeStyle='#5a3320';g.lineWidth=9;g.beginPath();g.arc(64,64,56,0,7);g.fill();g.stroke()};base();const m=new Image();m.onload=()=>{base();g.drawImage(m,24,24,80,80);t.needsUpdate=true};m.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64">${PIC[k]||''}</svg>`);return t},SIGN=[];
