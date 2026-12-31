@@ -67,7 +67,7 @@ const pats=()=>rp.pats||(rp.pats=[]),jobs=()=>rp.jobs||(rp.jobs={}),craftOf=k=>O
 function mine(k){return rp.own.includes(k)||pats().includes(k)||!!jobs()[k]}
 function pattern(k){if(mine(k))return 0;pats().push(k);return 1}
 function patText(k){return`Nakuha ang mga piraso ng ${nameOf(k)}. Ipagawa ito sa ${CRAFT[craftOf(k)].n}.`}
-const jobStart=(k,at,sec=WORK)=>{jobs()[k]=[clock()+sec,at,0];sfx.ok();save()},jobLeft=k=>Math.max(0,Math.ceil(jobs()[k][0]-clock())),placeN=at=>CRAFT[at]?CRAFT[at].n:(SHOPS.find(s=>'shop'+s.tier==at)||SHOPS[0]).n;
+const jobStart=(k,at,sec=WORK)=>{jobs()[k]=[0,at,1];ACT.fetch(k)},jobLeft=()=>0,placeN=at=>CRAFT[at]?CRAFT[at].n:(SHOPS.find(s=>'shop'+s.tier==at)||SHOPS[0]).n;
 function staffQuest(){const k='tungkod',C=CRAFT.panday;if(!mine(k))pats().push(k);const j=jobs()[k];return['Ang Sirang Tungkod',!j?'Ipagawa ang tungkod sa Panday ng Sandata.':jobLeft(k)?`Ginagawa pa ang tungkod: ${jobLeft(k)} segundo.`:'Tapos na! Kunin ang tungkod sa Panday.',{x:C.x,z:C.z}]}
 MAKE.forEach((m,i)=>{const k=KEYM[i];if(isGear(k))m[3]=()=>jobStart(k,craftOf(k))});
 {const m0=ACT.make;ACT.make=i=>{const k=KEYM[i];if(isGear(k)&&mine(k))return;m0(i)};
