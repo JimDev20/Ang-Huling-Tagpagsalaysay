@@ -35,5 +35,8 @@ jobs:
       - name: Release
         env: {GH_TOKEN: '${{ github.token }}'}
         run: |
-          gh release view apk > /dev/null 2>&1 || gh release create apk --target main --title "Gabo para sa Android" --notes "I-download ang Gabo.apk at i-install sa Android 8 pataas. Buong laro na ito at hindi kailangan ng internet."
+          gh release view apk > /dev/null 2>&1 || gh release create apk --target main --title "Gabo para sa Android" --notes "Gabo"
           gh release upload apk Gabo.apk apk-1.png apk-2.png --clobber
+          U=https://github.com/$GITHUB_REPOSITORY/releases/download/apk
+          printf 'I-download ang **Gabo.apk** at i-install sa Android 8 pataas. Buong laro na ito at hindi kailangan ng internet.\n\n<img src="%s" width="260"> <img src="%s" width="260">\n' "$U/apk-1.png?v=$GITHUB_RUN_NUMBER" "$U/apk-2.png?v=$GITHUB_RUN_NUMBER" > notes.md
+          gh release edit apk --notes-file notes.md

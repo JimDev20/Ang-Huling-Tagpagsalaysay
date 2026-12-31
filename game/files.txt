@@ -22,5 +22,6 @@ tuktok.js
 tunog.js
 buhay.js
 hari.js
+albanya.js
 mobile.js
 boot.js

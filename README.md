@@ -1,12 +1,18 @@
 # Gabo: Ang Huling Tagapagsalaysay
 
-Libreng 3D action RPG para sa browser at Android phone. Ikaw si Gabo, isang batang napasok sa kuwento ng Ibong Adarna. Tulungan si Don Juan at tapusin ang kuwentong muntik nang makalimutan.
+Libreng 3D action RPG para sa browser at Android phone. Ikaw si Gabo, isang batang napasok sa mga lumang kuwento ng Pilipinas. Tulungan si Don Juan sa *Ibong Adarna*, saka pumasok sa Dakilang Tarangkahan para sa *Florante at Laura*.
 
 **[Laruin sa browser](https://jimdev20.github.io/Ang-Huling-Tagpagsalaysay/)**. Walang kailangang i-install.
 
 **[I-download ang Android app (APK)](https://github.com/JimDev20/Ang-Huling-Tagpagsalaysay/releases/download/apk/Gabo.apk)**. Hindi kailangan ng internet kapag na-install na.
 
 ![Si Gabo sa bubong ng isang bahay sa Gitnang Bayan](docs/laro.png)
+
+## Mga aklat
+
+1. **Ibong Adarna.** Hanapin ang ibon, iligtas si Don Juan, at harapin si Haring Salermo.
+2. **Florante at Laura.** Bubukas pagkatapos ng unang aklat. Iligtas si Florante sa mga leon, pumasok sa mga alaala niya, at harapin si Konde Adolfo kasama sina Aladin at Menandro.
+3. **Biag ni Lam-ang.** Susunod.
 
 ## Ano ang nasa laro
 
@@ -62,5 +68,5 @@ Ginagawa pa ang laro. Hindi pa ito nasusubukan sa maraming uri ng phone. Kung ma
 
 ## Pinanggalingan
 
-- Halaw ang kuwento sa *Ibong Adarna*, isang lumang korido ng Pilipinas.
+- Halaw ang kuwento sa *Ibong Adarna*, isang lumang korido ng Pilipinas, at sa *Florante at Laura* ni Francisco Balagtas.
 - Gumagamit ng [three.js](https://threejs.org) (MIT License) at ng mga font na Lilita One at Baloo 2 (SIL Open Font License).
