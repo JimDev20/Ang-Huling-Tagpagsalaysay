@@ -35,7 +35,7 @@ function dayLight(){if(cw||mode=='title'||mode=='end'){tl.position.copy(TL0);ret
 // ---- climbing ----
 const top1=q=>3.5*q.s;
 function treeNear(){let b=null,m=9;for(const q of spots1){const d=hyp(q.x-gabo.x,q.z-gabo.z);if(d<q.s*.95+1.5&&d<m){m=d;b=q}}return b}
-function climbAct(){const q=climb.q,t=TREE[q.k];if(climb.h<top1(q)-.4)return[t.n+': umakyat pa',()=>{climb.auto=1}];if(ripe(q)&&t.f)return['Pumitas ng '+t.n,()=>{q.pick=seaN;put(t.f,3);put('dahon',2);sfx.pick();fruits(1);msg('+3 '+t.n+', +2 Dahon',2);qside(t.f)}];if(q.leaf!=seaN)return['Kumuha ng dahon',()=>{q.leaf=seaN;put('dahon',4);sfx.pick();msg('+4 Dahon',1.6)}];return['Bumaba',()=>{climb=null}]}
+function climbAct(){const q=climb.q,t=TREE[q.k];if(climb.h<top1(q)-.4)return[t.n+': umakyat pa',()=>{climb.auto=1}];if(ripe(q)&&t.f)return['Pumitas ng '+t.n,()=>{q.pick=seaN;put(t.f,3);put('dahon',2);got(t.f,3);got('dahon',2);sfx.pick();fruits(1);msg('+3 '+t.n+', +2 Dahon',2);qside(t.f)}];if(q.leaf!=seaN)return['Kumuha ng dahon',()=>{q.leaf=seaN;put('dahon',4);got('dahon',4);sfx.pick();msg('+4 Dahon',1.6)}];return['Bumaba',()=>{climb=null}]}
 function wildNear(){if(cw||trial)return null;for(const g of TUFT)if(g.t<=0&&hyp(g.x-gabo.x,g.z-gabo.z)<1.7)return['Bunutin ang damo',()=>{g.t=140;put('damo',3);sfx.pick();burst(g.x,gabo.y+.4,g.z,14,'#a8c84a',2);msg('+3 Damo',1.4)}];const q=treeNear();if(!q||foes.some(e=>e.hp>0&&e.on&&hyp(e.x-gabo.x,e.z-gabo.z)<6&&0))return null;return['Umakyat: '+TREE[q.k].n,()=>{climb={q,h:.3,a:Math.atan2(gabo.x-q.x,gabo.z-q.z)}}]}
 
 // ---- grass to pull ----

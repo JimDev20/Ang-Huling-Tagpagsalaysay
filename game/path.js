@@ -18,8 +18,8 @@ const TY={hiwa:'Hiwa',palo:'Palo',tusok:'Tusok',apoy:'Apoy',lamig:'Lamig',liwana
 const FEAR={aso:['liwanag','tusok','Asong Anino'],sigbin:['tusok','','Sigbin'],wakwak:['tusok','palo','Wakwak'],aswang:['liwanag','hiwa','Aswang'],tiyanak:['liwanag','','Tiyanak'],angon:['apoy','palo','Angongolood'],mampak:['tusok','palo','Mampak'],berbe:['liwanag','lamig','Berberoka'],buwaya:['tusok','hiwa','Buwaya'],bayawak:['hiwa','','Bayawak'],lawin:['tusok','','Lawin'],toro:['tusok','palo','Toro'],nono:['palo','','Nono'],laho:['liwanag','lamig','Laho'],olimaw:['lamig','apoy','Olimaw'],arima:['lamig','hiwa','Arimaonga']};
 const fear=e=>FEAR[e.k]||(e.boss||e.elite?null:FEAR.aso);let powT='liwanag';
 const over=e=>!!e.lvl&&e.lvl>st.lv;// Gabo can only defeat what is at or below his own level
-{const h0=hurt;hurt=function(e,d,s){if(over(e)&&e.hp>0){if(e.hp>1){hitK=0;h0(e,d,s);hitK=1}else e.on=1;if(warnT<=0){msg(`Level ${e.lvl} ang kalaban. Magpa-Level ${e.lvl} muna si Gabo.`,2.4);warnT=4}return}const w=s==.35?'tungkod':s==.31?'pana':s>=1.4?'power':'';if(!w||e.hp<=0)return h0(e,d,s);const ty=w=='tungkod'?WT[rp.eq.sandata]||'palo':w=='pana'?pt('pana').l>=10?'apoy':'tusok':s==1.4?'liwanag':powT,f=fear(e),k=f?ty==f[0]?1.5:ty==f[1]?.6:1:1,b=e.hp;
- hitK=k*(1+(pt(w).l-1)*.05)*(sharpT>T0?1.15:1);hitC=k>1?'#ffb48a':k<1?'#b9c6c6':'#fff6e3';h0(e,d,s);hitK=1;hitC='#fff6e3';if(e.hp<b){train(w,w=='power'?2:1);if(k>1)num(e.x+.5,floor(e.x,e.z)+(e.boss?5:2.5),e.z,'Mahina sa '+TY[ty]+'!','#ffb48a');else if(k<1&&R()<.4)num(e.x+.5,floor(e.x,e.z)+(e.boss?5:2.5),e.z,'Matibay sa '+TY[ty],'#b9c6c6')}}}
+{const h0=hurt;hurt=function(e,d,s){if(0){if(warnT<=0){msg(`Level ${e.lvl} ang kalaban. Magpa-Level ${e.lvl} muna si Gabo.`,2.4);warnT=4}return}const w=s==.35?'tungkod':s==.31?'pana':s>=1.4?'power':'';if(!w||e.hp<=0){hitK=over(e)?Math.max(.12,.75-.11*(e.lvl-st.lv)):1;h0(e,d,s);hitK=1;return}const ty=w=='tungkod'?WT[rp.eq.sandata]||'palo':w=='pana'?pt('pana').l>=10?'apoy':'tusok':s==1.4?'liwanag':powT,f=fear(e),k=f?ty==f[0]?1.5:ty==f[1]?.6:1:1,b=e.hp;
+ hitK=(over(e)?Math.max(.12,.75-.11*(e.lvl-st.lv)):1)*k*(1+(pt(w).l-1)*.05)*(sharpT>T0?1.15:1);hitC=k>1?'#ffb48a':k<1?'#b9c6c6':'#fff6e3';h0(e,d,s);hitK=1;hitC='#fff6e3';if(e.hp<b){train(w,w=='power'?2:1);}}}
 {const PT={Ugat:'palo',Buhawi:'lamig',Kidlat:'liwanag'},p0=power;power=i=>{powT=PT[PW[i]&&PW[i].n]||'liwanag';p0(i)}}
 
 // ---- bow ----
@@ -33,7 +33,7 @@ function shoot(){if(mode!='play'||swim||mounted||carry||fishing||climb||trial||a
 
 // ---- shield ----
 const block=on=>{if(on&&(mode!='play'||mounted||trial||climb||!hasSh()))return;if(on&&!blk)blkT=T0;blk=on?1:0};
-{const w0=wound;wound=function(d,s){if(blk&&hasSh()){if(hurtT>0||safe>0)return;if(T0-blkT<.35){hurtT=.5;sfx.hit();num(gabo.x,gabo.y+1.9,gabo.z,'Perpektong salag!','#8fd0ff');for(const e of foes)if(e.hp>0&&!e.boss&&hyp(e.x-gabo.x,e.z-gabo.z)<3){e.s='stun';e.t=1.6}return}sfx.hit();burst(gabo.x+sin(gabo.ry)*.5,gabo.y+1.2,gabo.z+cos(gabo.ry)*.5,10,'#8fd0ff',2.5);return w0(d*(1-IT[rp.eq.kalasag].blk/100),s)}w0(d,s)};
+{const w0=wound;wound=function(d,s){if(blk&&hasSh()){if(hurtT>0||safe>0)return;if(T0-blkT<.35){hurtT=.5;sfx.hit();num(gabo.x,gabo.y+1.9,gabo.z,'!','#8fd0ff');for(const e of foes)if(e.hp>0&&!e.boss&&hyp(e.x-gabo.x,e.z-gabo.z)<3){e.s='stun';e.t=1.6}return}sfx.hit();burst(gabo.x+sin(gabo.ry)*.5,gabo.y+1.2,gabo.z+cos(gabo.ry)*.5,10,'#8fd0ff',2.5);return w0(d*(1-IT[rp.eq.kalasag].blk/100),s)}w0(d,s)};
  const s0=strike;strike=function(){if(!blk)s0()};const p0=pose;pose=function(A,...r){if(A===gabo&&A.to&&!mounted){if(blk){A.to.b=[-.08,1.18,.42];A.to.a=[.3,1.02,.05];A.to.lean=.12;A.to.hip=.78}else if(bowT>0){A.to.b=[-.06,1.32,.6];A.to.a=[.12,1.32,.1+.3*Math.max(0,bowT-.3)];A.to.twist=.35;A.to.hy=-.2}}return p0(A,...r)}}
 
 // ---- every frame ----

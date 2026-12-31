@@ -1,0 +1,5 @@
+(()=>{arena=null;mode='play';put('buto',3);openBag('gamit');const a=$('bagd').hidden+' ['+$('bagd').innerText+']';document.querySelector('#bagl [data-i=buto]').click();return 'before choosing hidden '+a+' | after hidden '+$('bagd').hidden+' ['+$('bagd').innerText.replace(/\s+/g,' ')+']'})()
+//SHOT
+(()=>{closeBag();mode='play';const o=[];for(const[s,l]of[[2,2],[3,3],[8,6]]){st.stage=s;st.lv=l;for(let i=0;i<4;i++)step(.033);o.push('stage '+s+': '+JSON.stringify(questNow().slice(0,2)))}return o.join(' | ')})()
+//SHOT
+(()=>{const r=document.querySelector('#q').getBoundingClientRect();return 'star says ['+$('q3').innerText+'] box '+getComputedStyle($('q')).borderWidth+' bg '+getComputedStyle($('q')).backgroundColor+' right edge '+(innerWidth-r.right).toFixed(0)+' height '+r.height.toFixed(0)})()

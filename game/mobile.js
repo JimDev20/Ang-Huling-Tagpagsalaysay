@@ -37,8 +37,8 @@ document.head.insertAdjacentHTML('beforeend',`<style>#q{pointer-events:auto!impo
 $('q').insertAdjacentHTML('beforeend','<span id="q3"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4l8.600 18.400 20 2.600-14.700 13.900 3.700 20L32 49.200 14.400 58.900l3.700-20L3.400 25l20-2.600z" fill="#f2c43a" stroke="#123c40" stroke-width="3"/></svg><span></span></span>');
 $('q').setAttribute('role','button');$('q').setAttribute('aria-label','Buksan ang misyon');
 {const q=$('q'),t=q.querySelector('#q3 span');let base='',tm=0;const fold=()=>{clearTimeout(tm);tm=setTimeout(()=>mode=='play'?q.classList.add('sm'):fold(),5000)},open=()=>{q.classList.remove('sm');fold()};
- new MutationObserver(()=>{const s=$('q2').textContent,b=$('q1').textContent+s.replace(/\(?\d+ m\)?/,''),d=/\d+ m\b/.exec(s)||/\d+ \/ \d+/.exec(s);t.textContent=d?d[0]:'';if(b!=base){base=b;q.classList.add('sm','new');$('q4').textContent=''}}).observe($('q2'),{childList:true,characterData:true,subtree:true});
- q.addEventListener('click',()=>q.classList.contains('sm')?open():q.classList.add('sm'))}
+ new MutationObserver(()=>{const s=$('q2').textContent,b=$('q1').textContent+s.replace(/\(?\d+ m\)?/,''),d=/\d+ m\b/.exec(s)||/\d+ \/ \d+/.exec(s);t.textContent=/^Kailangan/.test(s)?$('q1').textContent:s.replace(/\s*\(?\d+ m\)?\s*$/,'');if(b!=base){base=b;q.classList.add('sm','new');$('q4').textContent=''}}).observe($('q2'),{childList:true,characterData:true,subtree:true});
+ q.classList.add('sm')}
 
 // ---- no pop-up words: a small picture with a number; the full note waits behind the star ----
 document.head.insertAdjacentHTML('beforeend',`<style>#m{display:flex;align-items:center;gap:7px;border-radius:22px!important;font-size:18px!important;padding:4px 12px 4px 6px!important}#m:empty{display:none}#m svg{width:32px;height:32px;filter:none}#m .no{position:relative;display:flex}#m .no::after{content:"";position:absolute;left:-1px;right:-1px;top:14px;height:4px;border-radius:2px;background:#e8412c;transform:rotate(-45deg);box-shadow:0 0 0 1.5px #fff6e3}
@@ -60,3 +60,6 @@ function tagE(e){const o=e.g;if(!o)return;if(e.hh==null){o.updateWorldMatrix(tru
 
 // choose how many to sell
 document.head.insertAdjacentHTML('beforeend',`<style>#bagd:has(.qty){flex-wrap:wrap}#bagd:has(.qty) .tx{flex:1 1 55%}#bagd:has(.qty) .bs{flex:1 1 100%;display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px;width:auto;max-width:none}.qty{display:flex;flex:none;align-items:center;gap:6px}.qty b{min-width:34px;text-align:center;font-size:20px}#bagd .qty button{flex:none;width:46px!important;min-width:0!important;height:44px;padding:0!important;font-size:21px!important}#bagd .qty button:last-child{width:58px!important;font-size:16px!important}#bagd .qty+button{flex:1 1 110px;min-width:0!important;height:44px}</style>`);
+
+// the mission: a star and its name, nothing else
+document.head.insertAdjacentHTML('beforeend',`<style>#hud #q,#hud #q.sm{background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;padding:2px 4px!important;pointer-events:none;max-width:min(230px,48vw)}#q #q3{display:flex!important;font-size:15px;line-height:1.15;text-align:left;text-shadow:0 0 3px #000,0 1px 2px #000,0 0 6px #000}#q #q3 svg{flex:none}#q #q1,#q #q2,#q #q4,#q br{display:none!important}</style>`);

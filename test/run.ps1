@@ -1,7 +1,7 @@
 param([string]$Names = 'full', [string]$Size = '1280,720', [int]$Wait = 45)
 # Opens the game in a hidden browser for each view, two at a time, and prints what the test script logged.
 $root = Split-Path $PSScriptRoot
-$html = [regex]::Replace([IO.File]::ReadAllText((Join-Path $root 'game\index.html')), 'src="(\w+)\.js"', 'src="../game/$1.js"').Replace('game/boot.js"></script>', 'game/boot.js"></script><script src="test.js"></script>')
+$html = [regex]::Replace([IO.File]::ReadAllText((Join-Path $root 'game\index.html')), 'src="(\w+)\.js"', 'src="../game/$1.js"').Replace('game/laro.js"></script>', 'game/laro.js"></script><script src="test.js"></script>')
 $html = $html.Replace('<script src="../game/game.js">', '<script src="prof.js"></script><script src="../game/game.js">'); $html = [regex]::Replace($html, '(<script src="\.\./game/(\w+)\.js"></script>)', '$1<script>console.log("TEST LOADMARK $2",Math.round(performance.now()))</script>'); [IO.File]::WriteAllText((Join-Path $PSScriptRoot 'test.html'), $html)
 Remove-Item (Join-Path $PSScriptRoot 'snap') -Recurse -Force -ErrorAction SilentlyContinue; Copy-Item (Join-Path $root 'game') (Join-Path $PSScriptRoot 'snap') -Recurse -Force; $h = Join-Path $PSScriptRoot 'test.html'; [IO.File]::WriteAllText($h, [IO.File]::ReadAllText($h).Replace('../game/', 'snap/'))
 $c = @("$env:ProgramFiles\Google\Chrome\Application\chrome.exe", "${env:ProgramFiles(x86)}\Google\Chrome\Application\chrome.exe", "$env:LOCALAPPDATA\Google\Chrome\Application\chrome.exe", "${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe") | Where-Object { Test-Path $_ } | Select-Object -First 1
