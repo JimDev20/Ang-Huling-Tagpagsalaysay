@@ -21,5 +21,6 @@ dagdag.js
 tuktok.js
 tunog.js
 buhay.js
+hari.js
 mobile.js
 boot.js
