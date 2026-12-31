@@ -27,3 +27,6 @@ const SCORE=[
  playIntro=function(){audio();if(ac){introG=ac.createGain();introG.gain.value=1.15;introG.connect(mg)}p0()};
  introShot=function(){const s=SHOTS[intro.i],c=sfx.cast;sfx.cast=()=>{};try{s0()}finally{sfx.cast=c}amb=s.d+1;if(introG&&SCORE[intro.i])SCORE[intro.i](s.d)};
  endIntro=function(){const g=introG;introG=null;if(g&&ac){g.gain.setValueAtTime(g.gain.value,ac.currentTime);g.gain.linearRampToValueAtTime(0,ac.currentTime+1.4);setTimeout(()=>g.disconnect(),1700)}e0()}}
+
+// the small map always sits below the mission box
+{const f=()=>{const q=$('q'),m=$('mm');m.style.top='';if(!q.offsetHeight)return;const b=q.offsetTop+q.offsetHeight+8;if(m.offsetTop<b)m.style.top=b+'px'};new ResizeObserver(f).observe($('q'));addEventListener('resize',f)}
