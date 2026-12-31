@@ -126,13 +126,13 @@ into=sc;const foesB=foes,colsB=cols,forestB=trees;
 WHO.K=['Haring Fernando',king];WHO.N=['',null];WHO.X=['Juana',null];
 let fd=null;const fade=(fn,after)=>{mode='fade';fd={t:0,fn,after}};
 function leaveWorld(at){swapWorld(null,at)}
-function enter(w,at){if(cw&&!w&&cw.chase)return escaped(cw);fade(()=>swapWorld(w,at),()=>msg(w?w.name:at.n||'Berbanya',3))}
+function enter(w,at){if(cw&&!w&&cw.chase)return escaped(cw);fade(()=>swapWorld(w,at),()=>{})}
 function swapWorld(w,at){{if(w)buildWorld(w);cw=w;root.visible=!w;WL.forEach(o=>{if(o.g)o.g.visible=o===w});foes=w?w.foes:foesB;cols=w?w.cols:colsB;trees=w?w.forest:forestB;haz.forEach(h=>h.t=-1);mounted=false;if(w){WHO.N=[w.an,w.npc];WHO.X=['Juana',w.ex];w.foes.forEach(e=>{e.x=e.hx;e.z=e.hz;e.on=0;e.s='idle';if(e.boss){if(st.stage>w.st||st.bd.includes(e.name)){e.hp=0;if(st.stage==w.st&&st.sub==2)bossDone(w);if(st.stage==w.st&&st.sub==3)w.chase={t:2,i:0}}}else if(e.hp<=0&&(w.sub()<2||st.stage>w.st)){e.hp=e.mx;regrow(e)}})}
  const p=w?STN:{x:at.x+(at.dx||0),z:at.z+(at.dz||0)};gabo.x=p.x;gabo.z=p.z;yaw=gabo.ry=w?PI:Math.atan2(CX-p.x,80-p.z);gabo.v=0;juan.x=p.x-1.6;juan.z=p.z+1;grassKey='';safe=2;tint.k=0;const c=gabo.ry;cam.position.set(gabo.x-sin(c)*6,floor(gabo.x,gabo.z)+3,gabo.z-cos(c)*6);staging()}}
 function worldStep(dt,t){if(fd){fd.t+=dt;$('fade').style.opacity=fd.t<.5?fd.t*2.2:Math.max(0,1-(fd.t-.7)*2.5);if(!fd.d&&fd.t>.5){fd.d=1;fd.fn()}if(fd.t>1.1){const a=fd.after;fd=null;mode='play';$('fade').style.opacity=0;a&&a()}}
  if(later&&mode=='play'&&(lateT-=dt)<=0){const f=later;later=null;f()}
  portals.forEach(p=>{const on=p.w?st.stage>=(p.w.st==12?11:p.w.st):1,vis=(p.w?!cw:cw&&cw.gate===p)&&hyp(p.x-gabo.x,p.z-gabo.z)<90;p.g.visible=!!vis;if(vis){const u=p.s.material.uniforms;u.t.value=t;u.o.value+=((on?1:0)-u.o.value)*.05;p.l.material.opacity=.5*u.o.value}});
- if(!cw){STONES.forEach(s=>{const k=st.tr.includes(s.id);s.l.visible=k;if(!k&&mode=='play'&&hyp(s.x-gabo.x,s.z-gabo.z)<9){st.tr.push(s.id);save();sfx.pick();msg('Natuklasan: '+s.n,2.6)}});[king,...town].forEach((A,i)=>{A.q.g.visible=hyp(A.x-gabo.x,A.z-gabo.z)<48;if(A.q.g.visible){A.to=move(A,0,t+i);if(i)A.to[i%2?'a':'b']=[i%2?.2:-.2,1.1+sin(t*2+i)*.08,.32];pose(A,dt)}})}
+ if(!cw){STONES.forEach(s=>{const k=st.tr.includes(s.id);s.l.visible=k;if(!k&&mode=='play'&&hyp(s.x-gabo.x,s.z-gabo.z)<9){st.tr.push(s.id);save();sfx.pick();0}});[king,...town].forEach((A,i)=>{A.q.g.visible=hyp(A.x-gabo.x,A.z-gabo.z)<48;if(A.q.g.visible){A.to=move(A,0,t+i);if(i)A.to[i%2?'a':'b']=[i%2?.2:-.2,1.1+sin(t*2+i)*.08,.32];pose(A,dt)}})}
  else{for(const A of[cw.npc,cw.ex])if(A){A.to=move(A,0,t);if(A===cw.ex)A.q.g.visible=st.stage>cw.st||st.sub>1;pose(A,dt)}}
  juan.q.g.visible=!juan.gone;storyStep(dt,t)}
 

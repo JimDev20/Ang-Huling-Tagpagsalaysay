@@ -8,7 +8,7 @@ add(dG,box(1.04,2.1,.05),new THREE.MeshBasicMaterial({color:0x2a1a10}),0,1.05,0)
 const small=k=>k=='bahay'||k=='malaki';
 function doorSpot(){let h=null,m=3;for(const q of HOUSES){if(q.w!==cw&&!(q.w==null&&cw==null))continue;const d=hyp(q.x-gabo.x,q.z-gabo.z);if(d<m){m=d;h=q}}if(!h)return null;let c=h.hx!=null?{x:h.hx,z:h.hz,r:h.r}:null;if(!c){let b=9;for(const q of cols){const d=hyp(q.x-h.x,q.z-h.z);if(q.r>1&&d<b){b=d;c=q}}}if(!c)return null;const a=Math.atan2(h.x-c.x,h.z-c.z),r=h.r+.14;return{x:c.x+sin(a)*r,z:c.z+cos(a)*r,a}}
 function setDoor(s){dG.position.set(s.x,floor(s.x,s.z)+.12,s.z);dG.rotation.y=s.a;dG.visible=true}
-{const e0=enterRoom,l0=leaveRoom,go=(kind,key,b)=>{const o=mkRoom(kind);o.back=b;o.key=key;showWorld(o);placeAll(0,-1.6,PI);dG.visible=false;msg(PLAN[kind].n,1.6)};
+{const e0=enterRoom,l0=leaveRoom,go=(kind,key,b)=>{const o=mkRoom(kind);o.back=b;o.key=key;showWorld(o);placeAll(0,-1.6,PI);dG.visible=false;0};
  enterRoom=function(kind,key){if(dA)return;if(!small(kind))return e0(kind,key);if(mode!='play'||mounted||carry)return;const b={w:cw,x:gabo.x,z:gabo.z,ry:gabo.ry},s=doorSpot();if(!s)return go(kind,key,b);b.ry=s.a+PI;b.s=s;setDoor(s);dL.rotation.y=0;sfx.door();dA={t:0,s,x:gabo.x,z:gabo.z,go:()=>go(kind,key,b)}};
  leaveRoom=function(){if(!cw||!small(cw.room))return l0();const b=cw.back;showWorld(b.w);placeAll(b.x,b.z,b.ry+PI);sfx.door();if(b.s){setDoor(b.s);dL.rotation.y=-1.9;dA={t:0,out:1}}};
  let pre=0;const s0=step;step=function(dt){if(dA&&!dA.out){joy.x=joy.y=0;for(const k in keys)keys[k]=0}s0(dt);
