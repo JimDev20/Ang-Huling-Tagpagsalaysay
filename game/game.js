@@ -84,11 +84,17 @@ const clone=o=>JSON.parse(JSON.stringify(o)),mk=(o,extra)=>{const q=person(into,
 function pose(A,dt,k=13){const m=A===gabo&&atk?0:A.to.mv||0,w=k+45*Math.min(1,m*1.8);A.mk=w<(A.mk||k)?w:(A.mk||k)+(w-(A.mk||k))*(1-Math.exp(-7*dt));k=A.to.k||A.mk;const f=1-Math.exp(-k*dt);for(const i in A.p){const a=A.p[i],b=A.to[i];if(a.length)for(let j=0;j<a.length;j++)a[j]+=(b[j]-a[j])*f;else A.p[i]+=(b-a)*f}A.q.solve(A.p);if(A.wp){A.wp.position.copy(A.q.L.a.end);A.wp.quaternion.setFromUnitVectors(UP,V(...A.p.w).normalize())}A.q.g.position.set(A.x,A.y,A.z);A.q.g.rotation.y=A.ry}
 const UP=V(0,1,0);
 // one stride (two steps) in metres; the foot on the ground goes back exactly as fast as the body goes forward, so it never slides
-const strideL=v=>.75+.33*v,cad=v=>2*PI/strideL(v);
-function move(A,sp,t){const o=clone(base);if(sp>.05){const v=Math.min(sp*5.4,8),r=cl(sp*1.5,0,1),q=S(.35,1,sp),L=strideL(v),D=Math.min(.62,(.62+.2*q)/L),A_=D*L/2,f=A.ph;o.mv=r;
- for(const[k,s,u]of[['fa',.1,f],['fb',-.1,f+PI]]){const c=((u/(2*PI))%1+1)%1;let y,z,p;if(c<D){const g=c/D,h=Math.max(0,(g-.55)/.45);z=A_*(1-2*g);y=h*h*.1*r;p=h*h*.75*r-(1-Math.min(1,g*5))*.22*(1-q)}else{const g=(c-D)/(1-D),e=g*g*(3-2*g);z=-A_+2*A_*e+sin(g*PI)*.05*q;y=.1*r*(1-g)*(1-g)+sin(PI*Math.pow(g,.8))*(.07+.05*r+.25*q);p=.75*r*(1-g)+sin(PI*g)*(1-g)*.9*q-.22*g*(1-q)}o[k]=[s*(1-.25*q),y,z-.05*q,p]}
- const c=cos(f+.25),b=-cos(2*(f-PI*D));o.a=[.29-.05*q-.04*q*Math.max(0,-c),.95+.13*q-c*(.03*r+.1*q),.1-c*(.16*r+.15*q)];o.b=[-.29+.05*q+.04*q*Math.max(0,c),.95+.13*q+c*(.03*r+.1*q),.1+c*(.16*r+.15*q)];
- o.lean=.05*r+.13*q;o.hx=-.04*r-.09*q;o.twist=c*(.1*r+.1*q);o.hy=-c*(.08*r+.09*q);o.roll=sin(f)*.025*r;o.hip=.845-.045*q+b*(-.012*r*(1-q)+.034*q)}else{const b=sin(t*2)*.01;o.lean=b*1.5;o.hy=sin(t*.45)*sin(t*.17)*.35;o.roll=sin(t*.8)*.012;o.hip+=b;o.a[1]+=b;o.b[1]+=b}return o}
+const strideL=v=>.72+.5*v,cad=v=>2*PI/strideL(v);
+// the way of a foot through the air, from push-off to landing: [part of the swing, forward, up, toe tilt]
+const AIR_R=[[0,-.43,.1,.95],[.2,-.6,.36,1.35],[.4,-.36,.5,1.25],[.58,.06,.4,.7],[.75,.36,.3,.15],[.9,.37,.13,-.18],[1,.23,0,-.14]],AIR_J=[[0,-.33,.08,.8],[.2,-.46,.23,1.05],[.42,-.24,.31,.9],[.62,.08,.22,.4],[.8,.29,.14,0],[.92,.29,.06,-.2],[1,.21,0,-.18]],AIR_W=[[0,-.3,.05,.5],[.25,-.24,.13,.55],[.5,.0,.1,.2],[.75,.24,.07,-.1],[1,.26,0,-.22]];
+function inAir(T,g,c){let i=0;while(i<T.length-2&&g>T[i+1][0])i++;const a=T[i],b=T[i+1],p=T[Math.max(0,i-1)],n=T[Math.min(T.length-1,i+2)],h=b[0]-a[0],u=cl((g-a[0])/h,0,1),m0=i?(b[c]-p[c])/(b[0]-p[0])*h:(b[c]-a[c]),m1=n!==b?(n[c]-a[c])/(n[0]-a[0])*h:(b[c]-a[c]),q=u*u,r=q*u;return(2*r-3*q+1)*a[c]+(r-2*q+u)*m0+(3*q-2*r)*b[c]+(r-q)*m1}
+function move(A,sp,t){const o=clone(base);if(sp>.05){const v=Math.min(sp*5.4,8),r=cl(sp*1.5,0,1),q=S(.45,.95,sp),L=strideL(v),w=1-S(.22,.5,sp),mx=(a,b,c)=>(a*w+b*(1-w))*(1-q)+c*q,F=mx(.26,.21,.23),B=mx(-.3,-.33,-.43),D=Math.min(.62,(F-B)/L),f=A.ph;o.mv=r;
+ for(const[k,s,u]of[['fa',.1,f],['fb',-.1,f+PI]]){const c=((u/(2*PI))%1+1)%1;let y,z,p;if(c<D){const g=c/D,h=Math.max(0,(g-.5)/.5),E=c=>mx(AIR_W[0][c],AIR_J[0][c],AIR_R[0][c]),l=mx(-.22,-.18,-.14);z=F+(B-F)*g;y=h*h*E(2);p=h*h*E(3)+(1-Math.min(1,g*4))*l}else{const g=(c-D)/(1-D),at=c=>mx(inAir(AIR_W,g,c),inAir(AIR_J,g,c),inAir(AIR_R,g,c));z=at(1);y=Math.max(0,at(2));p=at(3)}o[k]=[s*(1-.35*q),y,z,p]}
+ // the hips are lowest over the planted foot and highest in the air; arms go against the legs with bent elbows
+ const b=-cos(2*(f-PI*D)),c=cos(f-PI*D*.6),arm=(k,s,c,am)=>{const e=Math.max(0,-c),d=Math.max(0,c);o[k]=[s*(.3-.02*r-e*.13*(.4+.6*q)*am+d*.02),.9+r*(.06+.13*q)+(e*(.08*r+.14*q)-d*.03*q)*am,.1+r*.03+(e*(.14*r+.13*q)-d*(.15*r+.1*q))*am]};
+ const hold=A.wp&&A.wp.visible&&A.armed!==0,pole=hold&&A.pole;arm('a',1,c,pole?.3:hold?.62:1);arm('b',-1,-c,A.shield?.6:1);
+ if(pole){o.a[0]=.33;o.a[1]=.86+.04*q-.02*c;o.a[2]=.06-c*.06*r;o.w=[.04,.24+.05*c,1]}else if(hold){o.a[0]=.33;o.a[1]-=.06*r;o.w=[.16,.35-.55*r-.1*c*r,.25-1.2*r]}
+ o.lean=.03*r+.13*q;o.hx=-.02*r-.1*q;o.twist=c*(.09*r+.09*q);o.hy=-o.twist*.9;o.roll=sin(f)*.02*r;o.hip=mx(.868,.878,.896)+b*mx(.01,.02,.03)}else{const b=sin(t*2)*.01;o.lean=b*1.5;o.hy=sin(t*.45)*sin(t*.17)*.35;o.roll=sin(t*.8)*.012;o.hip+=b;o.a[1]+=b;o.b[1]+=b}return o}
 function ride(A,h){const o=clone(base);o.hip=1.52+h.bob;o.hz=-.08;o.lean=.1+h.v*.018;o.a=[.12,1.7+h.bob,.36];o.b=[-.12,1.7+h.bob,.36];o.fa=[.37,.84,.05,-.1];o.fb=[-.37,.84,.05,-.1];o.kn=.5;return o}
 into=sc;
 const gabo=mk({...GABO,mood:'ngiti'},libro),juan=mk({...JUAN,mood:'alala'},q=>cape(q,.1));into=root;const herm=mk({bigote:3,skin:'#a57a55',hair:'#dcd8cc',hair2:'#bdb8aa',long:1,shirt:'#a8926b',vest:'#7a6648',pants:'#6d5c44',boot:'#5a4732',sash:'#5d6a4a',trim:'#cbb88c',mood:'alala'},q=>{for(let i=0;i<13;i++)tub(q.h,[[-.075+i*.0125,-.1,.125],[-.07+i*.0117,-.24,.16],[-.03+i*.005,-.44+Math.abs(i-6)*.02,.14]],[.02,.026,.002],P(i%2?'#dcd8cc':'#c4bfb1'),{k:6,n:9})});
@@ -223,7 +229,7 @@ const turn=(a,b,k)=>{let d=(b-a)%(2*PI);if(d>PI)d-=2*PI;if(d<-PI)d+=2*PI;return 
 function step(dt){if(hitStop>0){hitStop-=dt;dt*=.12}T0+=dt;const t=T0,play=mode=='play';if(play)st.time+=dt;warnT-=dt;hurtT-=dt;safe-=dt;atkCd-=dt;castT-=dt;if(msgT>0&&(msgT-=dt)<=0)$('m').style.opacity=0;
  // Gabo
  let mx=0,mz=0;if(play&&!fishing&&!climb){mx=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0)+joy.x;mz=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0)-joy.y}
- let l=hyp(mx,mz);if(l>1){mx/=l;mz/=l;l=1}const slow=atk?.35:1,top=(mounted?10.5:(running()?5.9:3.3)*(1+gs('spd')/100)*(tired?.5:1))*(carry?.62:1)*slow*(swim?.62:1);gabo.v+=(l*top-gabo.v)*(1-Math.exp(-(mounted?3:10)*dt));
+ let l=hyp(mx,mz);if(l>1){mx/=l;mz/=l;l=1}const slow=atk?.35:1,top=(mounted?10.5:(running()?5.2:2.9)*(1+gs('spd')/100)*(tired?.5:1))*(carry?.62:1)*slow*(swim?.62:1);gabo.v+=(l*top-gabo.v)*(1-Math.exp(-(mounted?3:10)*dt));
  if(l>.08){const a=yaw+Math.atan2(-mx,mz);if(!atk)gabo.ry=turn(gabo.ry,a,1-Math.exp(-(mounted?4:12)*dt));if(!drag)yaw-=mx*dt*(mounted?1.1:.9)}
  if(gabo.v>.05){gabo.x+=sin(gabo.ry)*gabo.v*dt;gabo.z+=cos(gabo.ry)*gabo.v*dt}if(play)limit(gabo,true);if(mounted&&!cw&&gabo.z<-4){mount(false);msg('Matarik na ang daan. Maglalakad na tayo.',2.5)}
  jumpStep(dt);gabo.y=roofStep(dt)+jy;landStep(dt);if(jy<=.05)gabo.ph+=gabo.v*dt*cad(Math.min(gabo.v,8));

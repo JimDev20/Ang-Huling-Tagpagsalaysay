@@ -88,3 +88,6 @@ if(matchMedia('(pointer:coarse)').matches&&!/appassets\.androidplatform/.test(lo
 
 // hit from far away, a creature remembers it and comes for Gabo
 {const h0=hurt;hurt=function(e,d,s){const b=e.hp;h0(e,d,s);if(e.hp>0&&e.hp<b&&!e.boss&&hyp(e.x-gabo.x,e.z-gabo.z)>14){e.gal=T0+12;e.lost=0;e.off=0}}}
+
+// ---- how each weapon is carried while running: long ones level at the hip, blades low with the point behind, shield close to the side ----
+{const d0=dress;dress=function(){const r=d0();const k=rp.eq.sandata;gabo.pole=/tungkod|sibat/.test(k);gabo.armed=k&&!/kamay/.test(k)?1:0;gabo.shield=rp.eq.kalasag&&!/^wala/.test(rp.eq.kalasag);return r};dress()}
